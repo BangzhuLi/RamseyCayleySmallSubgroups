@@ -1,0 +1,1960 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ramsey Cayley graphs and the structure of small subgroups},
+  pdfauthor={Bangzhu Li},pdfsubject={Combinatorics and finite groups}}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newcommand{\D}{\Delta}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lo}{\mathcal L}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\title{Ramsey Cayley graphs and\\the structure of small subgroups}
+\author{Bangzhu Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A random Cayley graph uses the same random bit for all edges with a
+given difference, up to inversion. We show how the number of small
+subgroups controls the largest clique and the largest independent set.
+Write $L=\log_2|G|$ and let $s_{p,L}$ count the $p$-subgroups of $G$
+of order at most $L$. By imposing opposite colours on certain pairs
+of inverse orbits, we obtain a Cayley graph in which both sizes are
+$O(L+\log_2(s_{2,L}s_{3,L}))$. With independent fair bits, a polynomial
+bound in $|G|$ on the number of \emph{all} subgroups of order at most
+$L$ suffices for an $O(L)$ bound with high probability. We give exact
+criteria for this probabilistic conclusion along two families of growing
+order. For abelian groups the criterion is generator rank $O(L/\log L)$.
+The sufficient direction also follows from work of Qilong Li. For general
+and special linear groups and their projective quotients in dimension
+at least two, the criterion is $p\ge L^\delta$ eventually for some
+fixed $\delta>0$, where $p$ is the characteristic. A Lean~4 formalisation proves
+the four theorems, the corollary and the simultaneous recolouring result.
+\end{abstract}
+
+\section{Introduction}
+Let $G$ be a finite group of order $N\ge2$, and put $L=\log N$.
+All logarithms are to base two unless a base is indicated.
+Alon's conjecture asks whether every such $G$ admits a Cayley graph
+in which every clique and every independent set has size at most $CL$,
+for a single absolute constant $C$.
+
+To describe the constraint imposed by the group, give each nonidentity
+element a colour $c(g)\in\{0,1\}$, with $c(g)=c(g^{-1})$.
+Join distinct $x,y\in G$ precisely when $c(x^{-1}y)=1$.
+The symmetry of $c$ makes the graph undirected, and left multiplication
+preserves every edge because $(zx)^{-1}(zy)=x^{-1}y$. For sets
+$A,B\subseteq G$ we write
+\[
+ A^{-1}B=\{a^{-1}b:a\in A,\ b\in B\},\qquad \D(A)=A^{-1}A.
+\]
+Thus a set $A$ of at least two vertices is a clique if all elements of
+$\D(A)\setminus\{1\}$ have colour one, and an independent set if all
+have colour zero. We call $A$ \emph{bad} if these differences use at
+most one colour. This convention includes singletons. The quantity
+we seek to minimise is
+\[
+ M(G,c)=\max\{|A|:A\subseteq G\text{ is bad}\}.
+\]
+
+\subsection{How many random choices does a set test?}
+In the independent model we toss one fair coin for each inverse orbit
+$[g]=\{g,g^{-1}\}$ with $g\ne1$. An involution gives a one-element
+orbit. Write $q(A)$ for the number of these orbits met by
+$\D(A)\setminus\{1\}$. For any fixed $A$ with $|A|\ge2$,
+\[
+ \Prb(A\text{ is bad})=2^{1-q(A)}.
+\]
+Indeed there are $2^{q(A)}$ equally likely assignments and exactly two
+that make all the required colours agree.
+
+Consider first an $m$-set whose unordered pairs all give different
+orbits. It tests $\binom m2$ bits. There are at most $N^m=2^{mL}$
+possible $m$-sets, so the union bound over sets of this kind is at
+most $2^{mL+1-\binom m2}$. This tends to zero as soon as
+$m\ge(2+\varepsilon)L$ for fixed $\varepsilon>0$.
+Now take $A=zH$ for a subgroup $H$ of order $m$. Then
+\[
+                    \D(zH)=H,\qquad q(zH)\le m-1.
+\]
+The same number of pairs now tests only linearly many bits.
+In fact every left coset of $H$ tests \emph{exactly the same} bits.
+Counting all $m$-sets at the rate $N^m$ loses the very information
+that makes these events likely. We need a count adapted to the size
+of the difference set, including for sets that are only partly
+contained in a coset.
+
+Conlon, Fox, Pham and Yepremyan \cite[Theorem~1.1]{cfpy} prove
+$M(G,c)=O(L\log L)$ with high probability for arbitrary groups in
+the independent model. For elementary abelian $2$-groups the extra
+factor occurs in this model \cite{green,mra}. For the existence
+problem one can choose the distribution of the colouring.
+Schildkraut \cite[Theorem~1.6]{schild} obtains a logarithmic bound
+under an arithmetic restriction on the part of $N$ supported on
+$2$ and $3$. The symmetric groups were treated in \cite{sn}.
+
+\subsection{Two bounds in terms of small subgroups}
+For real $t\ge1$ let $s_t(G)$ count the subgroups of order at most $t$,
+and let $s_{p,t}(G)$ count those of $p$-power order. We include the
+trivial subgroup and count distinct conjugates separately. Put
+\[
+ \sigma_t=s_{2,t}(G)s_{3,t}(G),\qquad \lo=L+\log\sigma_L.
+\]
+For instance, to specify a pair of subgroups of the two indicated
+kinds, one needs at most $\ceil{\log\sigma_L}$ bits once a public
+ordering of the pairs is fixed. This is how the logarithm enters
+the first theorem.
+
+\begin{theorem}[Two primes]\label{power}
+Every finite group of order $N\ge2$ has an inverse-invariant colouring
+with $M(G,c)=O(\lo)$, with an absolute implied constant.
+\end{theorem}
+
+If $\sigma_L\le N^b$, then $\lo\le(1+b)L$. One useful way to check
+this hypothesis is to take a Sylow $p$-subgroup $P_p$ for each of
+$p=2,3$. Every $p$-subgroup lies in one of at most $N$ conjugates
+of $P_p$. Each time we adjoin an element outside the subgroup generated
+so far, its order grows by a factor of at least $p$. Hence a subgroup
+of order at most $L$ can be generated by $\floor{\log_p L}$ elements
+or fewer. Padding with identities gives
+\[
+                 s_{p,L}(G)\le N|P_p|^{\floor{\log_p L}}.
+\]
+In particular $\log(|P_2||P_3|)=O(L/\log(2L))$ suffices.
+The theorem itself asks only for the counts, and involves no prime
+other than two and three.
+
+Our second bound keeps all the inverse-orbit bits independent.
+There is then no mechanism for excluding particular differences in
+advance. We pay for the entire subgroup that arises in the proof.
+
+\begin{theorem}[Independent bits]\label{th}
+Fix $b\ge0$. Suppose
+\[
+                              s_L(G)\le N^b. \tag{I}
+\]
+Let $\ell=\floor L$. There is a constant $C_0(b)$ such that for every
+fixed integer $C\ge C_0(b)$ and all sufficiently large $N$ in terms
+of $b,C$, the independent model with $m=C\ell$ satisfies
+\[
+              \Pr(M(G,c)\ge m)\le 4(m+3)2^{-\floor{m/8}}.
+\]
+\end{theorem}
+
+For fixed $b$ and sufficiently large fixed $C$, the exponential decay
+in $m$ dominates the factor $4(m+3)$. Thus (I) gives an $O_b(L)$ bound
+with probability tending to one. The subgroup counts in the two
+theorems can differ considerably. For $G=\F_5^r$, for example,
+$\sigma_L=1$, while every vector subspace of dimension at most
+$\floor{\log_5 L}$ contributes to $s_L(G)$.
+
+\subsection{When independent bits suffice}
+In the next two theorems $N$ tends to infinity along a sequence.
+An $O(L)$ bound with high probability means that some fixed $C$
+satisfies $\Prb(M(G,c)\le CL)\to1$ along that sequence.
+The constant may depend on the sequence.
+
+\begin{theorem}[Abelian groups]\label{abel}
+On a sequence of finite abelian groups the independent model satisfies
+$M(G,c)=O(L)$ with high probability if and only if the minimum number
+of generators satisfies $r(G)=O(L/\log L)$.
+\end{theorem}
+
+For a cyclic group the rank is one. For $G=\F_p^r$ it is $r$,
+whereas $L=r\log p$. At a fixed prime the rank condition fails as
+$r\to\infty$. On $\F_5^r$, for example, Theorem~\ref{power} gives
+a colouring with $M=O(r)$, while Lemma~\ref{uniform} gives a clique
+of size at least $r\log r/80$ with high probability in the independent
+model. We prove Theorem~\ref{abel} in Section~\ref{sec:abelian}.
+
+\begin{cor}[Schildkraut's Question 12.6]\label{q}
+Let $D_n=\operatorname{lcm}(1,\ldots,2^{2^n})$ and
+$G_n=(\Z/D_n\Z)^n$. There is an absolute $C$ such that for every
+$n\ge1$ some Cayley graph on $G_n$ has clique and independence numbers
+at most $C\log |G_n|$.
+\end{cor}
+
+\paragraph{Related work on abelian groups.}
+Qilong Li \cite[Corollary~1.4]{qli} obtains the sufficient direction
+of Theorem~\ref{abel} from an edge discrepancy estimate.
+For $r=o(L/\log L)$, his Theorem~1.2 gives the sharper leading
+constant $2$ for both parameters. In Corollary~\ref{q} we have
+$r=n$ and $L\ge n2^n$, so this family lies in that smaller range.
+The examples in \cite[\S9]{qli} establish sharpness in the worst case.
+The necessity direction of Theorem~\ref{abel} concerns each sequence
+of groups. Whenever the rank condition fails, we find a subsequence
+on which $M/L$ tends to infinity in probability.
+
+For the next family the obstruction comes from an additive subgroup
+inside the matrices. A large rectangular block above the diagonal
+can vary freely, and multiplication of the resulting unipotent
+matrices adds their blocks. This gives an elementary abelian subgroup
+whose rank depends on the characteristic.
+
+\begin{theorem}[Linear groups]\label{linear}
+Let $G$ range along a sequence of groups
+$\GL_d(q),\SL_d(q),\PSL_d(q)$ or $\PGL_d(q)$, where $d\ge2$ and
+$q=p^f$ with $p$ prime. In the independent model $M(G,c)=O(L)$
+with high probability if and only if
+\[
+                         \liminf \frac{\log p}{\log L}>0.
+\]
+\end{theorem}
+
+Equivalently, $p\ge L^\delta$ eventually for some fixed $\delta>0$.
+For example, letting $d$ grow at fixed $q$ violates the condition,
+whereas keeping $d$ fixed and taking prime fields of growing order
+satisfies it. Section~\ref{sec:linear} proves both directions of
+Theorem~\ref{linear}, beginning on page~\pageref{sec:linear}.
+
+\subsection{Overview of the proofs}
+The two upper bounds have the same counting problem at their core.
+A large difference set makes monochromaticity unlikely. A small
+difference set makes the target easier to describe. We group targets
+by the number of differences and show in each range that the second
+effect compensates for the loss in the first.
+
+\head{Pairing colours (Theorem~\ref{power})}
+Section~\ref{sec:power} pairs certain inverse orbits and gives them
+opposite colours. This forbids a short sequence of powers in the
+differences of any bad set. Gupta's structure theorem \cite{gupta}
+supplies a subgroup and a set of words whose translates cover the
+target. Section~\ref{sec:encode} turns the forbidden powers into a
+bound on the number of choices for the subgroup. Sections~\ref{sec:bip}
+and~\ref{sec:decode} then recover many translates from a few differences.
+Proposition~\ref{sim} also controls the effect of recolouring a
+subgroup of order $2^a3^b$.
+
+\head{Counting witnesses (Theorem~\ref{th})}
+Section~\ref{sec:iid} works with one set in place of a pair of sets.
+Hypothesis~(I) takes over the role of the forbidden powers. The
+argument also shows why, for the smallest difference sets, it suffices
+to describe a small subset witnessing many differences.
+
+\head{The two thresholds (Theorems~\ref{abel} and~\ref{linear})}
+Section~\ref{sec:families} counts small subgroups to apply
+Theorem~\ref{th}. In the opposite direction, Lemma~\ref{uniform}
+finds large cliques and independent sets inside elementary abelian
+subgroups. The estimate is uniform in the prime, which allows the
+field to vary with the group. Corollary~\ref{q} follows from the
+abelian case.
+
+\section{A colouring built from powers}\label{sec:power}
+
+We begin with a way of correlating the colours that rules out
+certain bad sets before any probability estimate is made. We use a
+variant of \cite[Construction~10.3 and Lemmas~10.4--10.5]{schild}.
+Call $g$ \emph{active} if $g\ne1$ and $\gcd(\ord(g),6)=1$. On the
+active inverse orbits draw an undirected edge from $[g]$ to $[g^2]$.
+Fix a maximal matching in this graph. For each matched pair toss one
+fair coin to decide which end gets colour one, and give the other
+end colour zero. Give every remaining orbit, including each inactive
+orbit, its own fair coin. Use independent coins for these choices.
+
+For example, write $\Z/7\Z$ additively. Its three nonzero orbits
+$[1],[2],[3]$ form a cycle under doubling, since $4=-3$ and $6=-1$.
+If $[1]$ and $[2]$ are matched, then $\{0,1,2\}$ cannot be bad.
+The two differences $1$ and $2$ already have opposite colours.
+For longer cycles we will use a consequence that holds for every
+maximal matching.
+
+The construction also permits a change of colours after the coins
+have been tossed. For a subgroup $H$, a symmetric prescription is
+a colouring $c$ of $H\setminus\{1\}$ with $c(h)=c(h^{-1})$.
+A replacement uses $c$ there and keeps the original colours outside
+$H$. Write $M_{\rm new}$ for the largest bad set in the resulting graph.
+
+\begin{prop}\label{sim}
+There are an absolute constant $C_0$ and a positive integer $u$. Fix $C\ge C_0$ and put
+$n=\ceil{C\lo}$. For all sufficiently large $N$ in terms of $C$, except on
+an event of probability at most
+\[
+              u\,2^{1-n/8}+\sum_{j=u}^n 2^{1-jn/8},                \tag{1}
+\]
+the original colouring has $M<2n$. On the \emph{same} outcome, for every
+$H\le G$ of order $2^a3^b$ and every symmetric prescription $c$ on $H\setminus\{1\}$,
+replacing the colours on $H$ by $c$ gives
+\[
+                 M_{\rm new}<\max\{3n,M(H,c)+n\}.                  \tag{2}
+\]
+\end{prop}
+
+The order of the choices matters. We fix the matching, sample the
+colouring, and may then choose both $H$ and $c$ after inspecting the
+sample. Each replacement starts from that same original colouring.
+The assertion concerns one replacement at a time.
+
+\begin{proof}[Proof of Theorem~\ref{power} from Proposition~\ref{sim}]
+Fix one sufficiently large absolute $C$. Since $n\ge CL$, the first
+term of (1) tends to zero, and the sum is at most
+$2^{1-un/8}/(1-2^{-n/8})$. Thus for all sufficiently large $N$ there
+is an outcome with $M<2n\le 2C\lo+2$. For the finitely many remaining
+orders use $M\le N$ and increase the absolute constant.
+\end{proof}
+
+\subsection{One event for all recolourings}\label{sec:event}
+We reduce Proposition~\ref{sim} to an estimate about disjoint sets
+$X$ and $Y$. The point of using two sets is that we can place them in
+different cosets of $H$. Their cross differences then keep their
+original colours, even when the internal colours are chosen adversarially.
+
+\head{A restriction on four powers}
+The map $[g]\mapsto[g^2]$ is well defined because squaring respects
+inversion. It permutes the active orbits. Indeed $g^2$ generates the
+same cyclic group as $g$, and squaring is a bijection on this group
+of odd order. There is no loop, since $g^2=g$ or $g^2=g^{-1}$ would
+give order one or three. A cycle of length two contributes just one
+undirected edge.
+
+Consider four consecutive vertices
+\[
+                     [g],\quad [g^2],\quad [g^4],\quad [g^8].
+\]
+At least one of the three successive edges belongs to the matching.
+Otherwise both endpoints of the middle edge would be unmatched,
+since all edges incident to either of them appear in this list.
+We could then add the middle edge. This also covers the short cycles
+where some vertices repeat.
+
+Call $X$ \emph{admissible} if there is no active $g$ with
+$\{g,g^2,g^4,g^8\}\subseteq\D(X)$. The definition depends only on
+$X$. Every bad set is admissible, since the displayed orbits include
+a matched pair. For a subgroup $H$ of order $2^a3^b$, Lagrange's
+theorem excludes all active elements from $H$. Thus the same argument
+applies to every bad set after a replacement on $H$.
+
+\head{Probability for a fixed set of differences}
+Let $D\subseteq G\setminus\{1\}$ be nonempty and fixed before the
+colours are sampled. Suppose $D$ meets $q$ inverse orbits. If it meets
+both ends of a matched edge, it cannot be monochromatic. Otherwise
+its $q$ orbit colours are read from $q$ distinct independent coins,
+some with their values reversed. In this case the probability is
+$2^{1-q}$. As $q\ge |D|/2$, in both cases
+\[
+            \Prb(D\text{ monochromatic})\le 2^{1-|D|/2}.           \tag{3}
+\]
+This estimate is for the original sample. Two different sets $D$
+may depend on many of the same coins. We will use only a union bound
+over fixed sets of differences.
+
+\head{Separating the cosets}
+Let $\mathcal E$ be the event that there exist disjoint $n$-sets $X,Y$
+with $X$ admissible and $X^{-1}Y$ monochromatic in the original sample.
+There is no admissibility requirement on $Y$. We show that outside
+$\mathcal E$ both conclusions of the proposition hold.
+
+First, any original bad set of size at least $2n$ would give such
+$X,Y$ by taking two disjoint $n$-subsets. Next fix a replacement on
+$H$, and partition a new bad set $A$ by the left cosets of $H$.
+Every part has size at most $M(H,c)$, since
+$(zh)^{-1}(zh')=h^{-1}h'$ for $h,h'\in H$.
+
+Suppose $|A|\ge3n$ and at least $n$ points lie outside a largest
+part. We can divide the parts into two collections, each containing
+at least $n$ points in total. If a largest part has size at least $n$,
+take it alone on one side. Otherwise add whole parts until their total
+first reaches $n$. The total is then less than $2n$, leaving more
+than $n$ points on the other side. Choose $n$ points from each
+collection for $X$ and $Y$. For every $x\in X$, $y\in Y$ we have
+\[
+            xH\ne yH\quad\Longrightarrow\quad x^{-1}y\notin H.
+\]
+Every cross colour is unchanged, and $X$ is admissible by the
+four-power restriction. This gives $\mathcal E$, a contradiction.
+Consequently $|A|<3n$ or $|A|<M(H,c)+n$, proving (2). This reduction
+removes $H$ and $c$ entirely from the probability estimate.
+
+\head{Grouping the pairs by the number of differences}
+For a candidate pair put
+\[
+       D_{XY}=X^{-1}Y,\qquad j=\ceil{|D_{XY}|/n},\qquad k=j^2.
+\]
+We call all pairs with the same $j$ a layer. Fixing $x$ gives $n$
+distinct differences, and there are only $n^2$ pairs of points.
+Hence $1\le j\le n$. For $j\ge2$ we have
+$|D_{XY}|>(j-1)n\ge jn/2$, and the same lower bound holds for $j=1$.
+By (3) the probability for a fixed pair of sets is at most $2^{1-jn/4}$.
+Thus a count of $2^{jn/8}$ pairs in this layer would give the desired
+contribution $2^{1-jn/8}$ to (1).
+
+\head{What must be counted}
+We count by writing down descriptions. A description is a binary
+string from which a fixed rule recovers one object. If every object
+has a description of length $b$, there are at most $2^b$ objects.
+It does no harm if several strings
+recover the same object. For instance, once $g$ is given, the list
+$x,xg,\ldots,xg^{a-1}$ is determined by its first point and its
+length. A single difference can similarly determine many steps of
+a tree. The cost of a new point then depends on the number of
+available differences.
+
+The object we describe changes with $j$. The constants $K$ and $u$
+will be fixed in Sections~\ref{sec:decode} and~\ref{sec:probability}.
+The table summarises the reason for each choice.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Main observation & Object counted \\
+\midrule
+$j>K\log n$ & $n\log n$ fits the bound & The pair $X,Y$ via a tree \\
+$u\le j\le K\log n$ & Few translates cover the sets & The pair inside two covers \\
+$1\le j<u$ & A few points test many differences & Two small subsets \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row it suffices that every bad pair yields at least one
+such witness. We can then sum probabilities over witnesses, however
+many pairs give the same witness.
+
+\head{From cross differences to internal differences}
+We know $|X^{-1}Y|\le jn$ and need a bound for $|X^{-1}X|$.
+For every $d\in\D(X)$ choose one pair $(x_d,x'_d)$ representing it.
+There is an injection
+\[
+ \D(X)\times Y\longrightarrow D_{XY}\times D_{XY}^{-1},\qquad
+ (d,y)\longmapsto(x_d^{-1}y,\,y^{-1}x'_d).
+\]
+Multiplying the two outputs gives $d$, so we know the chosen pair
+and can recover $y$ from the first output. Interchanging the two
+sides gives the other inequality in
+\[
+      |\D(X)|,\ |\D(Y)|\le |D_{XY}|^2/n\le kn .
+\]
+We first exploit this estimate for $X$, the side on which we know
+the four-power restriction. We will recover a cover of $Y$ from the
+same information.
+
+\subsection{From few differences to a structural cover}\label{sec:struct}
+Our goal here is to cover $X$ by a bounded number of right translates
+of a single set $P$. The set $P$ will have two parts, words in a short
+list of generators and a subgroup $I$. We will need both an upper
+bound on $|P|$ and a way to transfer the restriction on $\D(X)$ to
+subgroups of $I$. Throughout this subsection $|\D(X)|\le kn$ is the
+only assumption on the differences.
+
+\head{Products with many representations}
+For $g\in G$ define
+\[
+ r(g)=|\{(x,y)\in X^2:xy^{-1}=g\}|,\qquad
+ S=\{g:r(g)\ge n/(2k)\},\qquad R=S^2.
+\]
+The order of the factors is important. Our hypothesis concerns
+$X^{-1}X$, whereas $r$ counts representations in $XX^{-1}$.
+To pass between them, note that
+\[
+                xy^{-1}=zw^{-1}\quad\Longleftrightarrow\quad
+                z^{-1}x=w^{-1}y.
+\]
+Hence $\sum_g r(g)^2$ counts the same quadruples as the sum of
+squares of the multiplicities of differences in $\D(X)$. These
+multiplicities sum to $n^2$. Cauchy--Schwarz gives
+\[
+          \sum_g r(g)^2\ge \frac{n^4}{|\D(X)|}\ge\frac{n^3}{k}.
+\]
+On the other hand $\sum_{g\notin S}r(g)^2\le (n/(2k))\sum_g r(g)
+=n^3/(2k)$. Since each $r(g)\le n$, the contribution from $S$
+requires $|S|\ge n/(2k)$. Also $1\in S=S^{-1}$.
+
+\head{Bounding products of popular elements}
+For each element of $S^t$, $t\ge1$, fix one factorisation
+$g_1\cdots g_t$ with $g_i\in S$. For this factorisation there are at
+least $(n/(2k))^t$ choices of pairs $g_i=x_i y_i^{-1}$ with
+$x_i,y_i\in X$. Record only
+\[
+       \big(x_1,\ y_1^{-1}x_2,\ \ldots,\ y_{t-1}^{-1}x_t,\ y_t\big)
+                  \in X\times\D(X)^{t-1}\times X.
+\]
+Multiplying the entries, with the last one inverted, recovers the
+product. The fixed factorisation is now known. Since
+$y_1=g_1^{-1}x_1$, the first intervening difference recovers $x_2$.
+Continuing in this order recovers every pair. Consequently
+\[
+          |S^t|\left(\frac{n}{2k}\right)^t
+                   \le n^2|\D(X)|^{t-1}\le n^2(kn)^{t-1}.
+\]
+For an element of $SX$ fix a factorisation $gx$, represent
+$g=x_1y_1^{-1}$ and record $(x_1,y_1^{-1}x)$. This gives
+$|SX|n/(2k)\le n|\D(X)|$. In particular, using $R^4=S^8$ and
+$k=j^2$, we obtain
+\[
+ |S^t|\le 2^t n k^{2t-1},\qquad |SX|\le 2nk^2,\qquad
+ |R^4|\le256 n j^{30}.                                               \tag{4}
+\]
+
+\head{Two covering arguments}
+Choose a maximal family of disjoint translates $Se$, $e\in E\subseteq X$.
+They all lie in $SX$, so $|E|\le |SX|/|S|\le4k^3$. By maximality
+each $Sx$, $x\in X$, meets some $Se$. Solving $sx=s'e$ gives
+$x=s^{-1}s'e\in Re$, whence $X\subseteq RE$.
+
+Apply the same argument on the other side to a maximal disjoint
+family $zS$ with $z\in S^4$. The number of centres is at most
+$|S^5|/|S|\le64k^{10}$. If $wS$ meets $zS$, then $w\in zR$.
+Adding the identity and the inverses of the centres therefore gives
+\[
+       1\in Z=Z^{-1}\subseteq R^3,\qquad |Z|\le129k^{10},
+       \qquad R^2\subseteq ZR.
+\]
+This is the approximate group property we need. The symmetric set
+$R$ contains the identity and its square is covered by a controlled
+number of left translates of $R$.
+
+\head{The structural input}
+We write $F(j)=2^{A(\log(2j))^B}$ for an upper bound whose absolute
+constants may be enlarged a finite number of times. Two consequences
+will be used later. First $\log F(j)=O(j)$, since any fixed power of
+$\log(2j)$ is $O(j)$. Second, uniformly for $j\le K\log n$ at fixed
+$K$, we have $\log F(j)=O_K((\log\log n)^B)=o(\log n)$, so
+$F(j)=n^{o(1)}$.
+
+Apply \cite[Theorem~1.1(1)]{gupta} to $R$ in the ambient group $G$,
+with parameter $129k^{10}$. We obtain a symmetric coset nilprogression
+$P\subseteq R^4$ and a set $W$ such that
+\[
+                  R\subseteq WP,\qquad |W|\le F(j).
+\]
+We spell out the part of this description used in the counting
+argument. By \cite[\S2.2]{gupta} there are groups
+$I\trianglelefteq G_0\le G$, elements $v_1,\ldots,v_r\in G_0$
+and positive real numbers $N_1,\ldots,N_r$ such that
+\[
+ P=\{w(v_1,\ldots,v_r)h:\ h\in I,\ \#_i(w)\le N_i
+                          \text{ for every }i\}.
+\]
+Here $r$ is bounded by a fixed power of $\log(2j)$ up to an absolute
+factor. A word is an ordered product of letters $v_i^{\pm1}$.
+The number $\#_i(w)$ counts both signs of the index $i$, even when
+two indices give the same group element. The empty word gives
+$I\subseteq P$. Inverting a word preserves these bounds. In particular,
+inverting the cover $R\subseteq WP$ gives $R\subseteq PW^{-1}$,
+so
+\[
+                    X\subseteq PW^{-1}E.
+\]
+There are at most $4k^3F(j)$ right translates in this cover. We will
+use the existence of one translate containing many points, without
+having to list all the elements of $W^{-1}E$.
+
+\head{Transferring density to a subset of $R^4$}
+For any nonempty $T\subseteq R^4$, we have
+\[
+ |T^{-1}X|\le |R^5 E|\le |S^{10}|\,|E|
+         \le 2^{10}nk^{19}\cdot4k^3=Dn,\qquad D=2^{12}k^{22}.
+\]
+There are $|T|n$ pairs $(t,x)$ and at most $Dn$ values of $t^{-1}x$.
+For some value $z$ at least $|T|/D$ pairs give this value. For fixed
+$z$ each $t$ determines $x=tz$, so the set
+\[
+       B=\{t\in T:tz\in X\}
+       \quad\text{satisfies}\quad
+       |B|\ge |T|/D,\qquad z^{-1}B^{-1}Bz\subseteq\D(X).
+\]
+We may choose a different $z$ for each $T$. Conjugation preserves
+orders and commutes with taking powers. Hence any forbidden sequence
+of powers in $B^{-1}B$ would also occur in $\D(X)$, regardless of
+the choice of $z$.
+
+\subsection{Why only two primes enter the count}\label{sec:encode}
+The subgroup $I$ is contained in $P\subseteq R^4$, so (4) bounds
+its order by $256nj^{30}$. Counting arbitrary subgroups of this
+order could be expensive. We first bound every abelian subgroup of
+$I$ of order coprime to six. We then use two generation results to
+separate the parts of $I$ that cost more to specify.
+
+\head{An injection forced by the missing powers}
+Let $T\le I$ be abelian of order coprime to six. Use the last part
+of Section~\ref{sec:struct} to choose $B\subseteq T$ of size at least
+$|T|/D$ with $Bz\subseteq X$. Write the group operation of $T$
+additively. The four prohibited powers become multiples by $1,2,4,8$.
+We use the first difference as a variable and test the other three
+at once by the map
+\[
+ B^4\longrightarrow T^3,\qquad
+ (x,b,c,d)\longmapsto(b+2x,c+4x,d+8x).                                \tag{5}
+\]
+Suppose the outputs agree for two tuples, and put $a=x-x'$.
+Then
+\[
+ a\in B-B,\qquad 2a=b'-b,\qquad 4a=c'-c,\qquad 8a=d'-d.
+\]
+If $a\ne0$, write $t$ for the corresponding element of $T$ in
+multiplicative notation. The element $g=z^{-1}tz$ is active, and
+$z^{-1}t^iz=g^i$ belongs to $\D(X)$ for $i=1,2,4,8$.
+Admissibility rules this out. Thus $x=x'$ and the remaining three
+coordinates also agree. Injectivity gives
+\[
+           |T|^4/D^4\le |B|^4\le |T|^3,\qquad |T|\le D^4.
+\]
+The gain comes from fitting four independent choices from $B$ into
+three coordinates of $T$.
+
+\head{Generating the subgroup}
+The theorem of Breuer and Guralnick \cite[Theorem~1.1]{bg} says that
+for a set of primes $\pi$ a finite group is generated by a
+$\pi$-subgroup and a $\pi'$-subgroup. The orders of these two groups
+have prime factors inside and outside $\pi$, respectively. First take
+$\pi=\{2\}$ in $I$. Then take $\pi=\{3\}$ in the resulting odd-order
+subgroup $R_0$. This gives
+\[
+ I=\langle P_2,R_0\rangle,\qquad R_0=\langle P_3,J\rangle,\qquad
+ I=\langle P_2,P_3,J\rangle ,
+\]
+where $P_2,P_3$ are subgroups of $2$-power and $3$-power order and
+$\gcd(|J|,6)=1$. These are statements about generation. We recover
+$I$ by taking the subgroup generated by the three lists of elements,
+so there is no need for a product formula for their orders.
+
+The bound from (5) applies directly to abelian subgroups of $J$.
+To deduce a bound on $J$ itself, apply \cite[Theorem~1.3]{schild}
+to $J$ as both set and ambient group. We may take $K=1$, since $J^2=J$,
+and $d=5$, since every subquotient has odd order. For $|J|>1$ this
+gives a commuting set of size at least
+$\exp(c(\log |J|)^{1/8})$ for an absolute $c>0$. The subgroup it
+generates is abelian and has order coprime to six. Hence
+\[
+ \exp(c(\log |J|)^{1/8})\le D^4,\qquad
+ \log |J|\ll (1+\log D)^8\ll (\log(2j))^8\ll j .
+\]
+The bound on $\log |J|$ holds also for the trivial group. Each time
+we adjoin an element outside the subgroup generated so far, the order
+at least doubles. Thus we can specify $J$ by $O(j)$ elements of $G$,
+at a cost of $O(jL)$ bits.
+
+\head{Stopping a generating chain at the cutoff $L$}
+Put $U=256nj^{30}$. We have $L\le U$ and $|P_p|\le U$ for $p=2,3$.
+Fix a chain from the trivial group to $P_p$ obtained by adjoining
+one new generator at each strict step. Let $Q_p$ be the last member
+of order at most $L$. If $P_p=Q_p$ there is nothing more to send.
+Otherwise the first further step crosses $L$, and each later step
+at least doubles the order. If there are $a$ further steps, then
+$2^{a-1}L<|P_p|\le U$. In either case
+\[
+                      a\le 1+\floor{\log(U/L)}.
+\]
+
+Choose a public ordering of the possible pairs $(Q_2,Q_3)$ and
+send the index of the pair followed by the two lists of remaining
+generators, padding them with identities to the prescribed length.
+For a list of length $b$ there are $N^b$ choices. Taking one index
+for each list avoids a separate rounding cost per entry. The two
+prime-power subgroups together therefore cost at most
+\[
+ \log\sigma_L+2L(1+\log(U/L))+O(1)
+       \ll (\log(2C)+j)\lo .                                         \tag{6}
+\]
+To see the last estimate, use $n\le2C\lo$ to obtain
+\[
+ \log(U/L)\le 9+\log C+\log(\lo/L)+30\log j .
+\]
+Now $L\le\lo$, $\log\sigma_L\le\lo$ and $L\log(\lo/L)=O(\lo)$,
+the last by $\log t=O(t)$ for $t\ge1$. Adding the list for $J$
+preserves the bound in (6). This proves the desired estimate even
+when $\sigma_L$ grows faster than any fixed power of $N$.
+
+It remains to locate the translates of the set $P$. Giving every
+centre as a separate element of $G$ could cost $F(j)L$ bits. The
+next two subsections show how to specify many centres using one root
+and a short list of differences.
+
+\subsection{Exploring the two sides}\label{sec:bip}
+
+The next step is to describe many points of $X\sqcup Y$ using only
+a few elements of $G$. A single difference $g$ is useful wherever
+two points satisfy $y=xg$. Once $x$ is known, following this edge
+recovers $y$ without having to specify another group element. In the
+small layers we will also be able to move cheaply within certain pieces
+of the two sets. We model this by joining each piece internally.
+
+\head{A connected component}
+Suppose $n\ge64$ and partition $X\sqcup Y$ into $s$ nonempty pieces.
+We claim that one can choose $O(j+\log(2s))$ cross differences so that
+the following undirected graph has a component of size at least $n/4$.
+Join each piece internally. For each listed $g$, also join every pair
+$x,y$ on opposite sides with $x^{-1}y=g$, allowing either side to
+contain $x$.
+
+We first use a random sample of $O(j)$ labels to grow connected sets
+from most starting points. We will then add one label at a time, each
+time merging a positive fraction of the remaining components that
+contain such a starting point. The sample serves only to prove the
+existence of the list for a fixed pair $X,Y$. No colours are used.
+
+\head{Refinement}
+Form a row for each vertex $x$, with one entry for each vertex $y$ on
+the opposite side. Its entry is the label $x^{-1}y$. There are $2n^2$
+entries and at most $2jn$ labels, from $X^{-1}Y$ and $Y^{-1}X$.
+We want every label to occur in relatively few rows. Split the entries
+with any one label into batches of size $q=\floor{n/j}$, with at most
+one smaller remainder. Give each batch its own refined label. Since
+$q\ge n/(2j)$, the set $\calD$ of refined labels satisfies
+\[
+                |\calD|\le 2n^2/q+2jn\le 6jn .
+\]
+Each row still has $n$ distinct labels by cancellation, and each refined
+label occurs in at most $n/j$ rows. Until the end of this subsection
+we work with these refined labels.
+
+Write $D(T)$ for the set of labels in the rows of a vertex set $T$.
+Call $T$ \emph{rich} if $|D(T)|\ge tn/2$, where $t=|T|$. We want
+to keep this inequality as we grow $T$. Call $y$ eligible if its row
+contains at least $n/2$ labels outside $D(T)$. Such a $y$ lies outside
+$T$, and adding it to a rich set preserves richness.
+
+Suppose $T$ is rich and $1\le t<j/32$. Every ineligible row contains
+more than $n/2$ labels of $D(T)$. Counting occurrences of these labels
+in all rows bounds the number of ineligible vertices by
+\[
+             \frac{|D(T)|\,n/j}{n/2}\le \frac{2tn}{j}\le n/8 .
+\]
+Now look at the \emph{endpoints} of entries in the rows of $T$.
+Deleting those with ineligible endpoints removes at most $tn/8$
+entries, hence at most that many distinct labels. At least
+$tn/2-tn/8\ge tn/4$ distinct labels therefore lead from $T$ to
+eligible endpoints.
+
+\head{One sample for all roots}
+Select each member of $\calD$ independently with probability $64/n$.
+For a root $x$, start with the rich set $T=\{x\}$. While $t<j/32$,
+query an as yet unread label that leads from $T$ to an eligible
+endpoint. If the label is selected, add one such endpoint to $T$.
+Fix all tie choices in advance. Stop with success when $t\ge j/32$,
+and with failure if no query is possible before then. The edges used
+on successful queries keep $T$ connected. When $j\le32$ every root
+already succeeds at the initial step.
+
+Each root runs this procedure separately on the same sample, keeping
+its own list of queries. To see the law of the answers for one fixed
+root, append all unread coordinates in a fixed order after stopping.
+The resulting sequence of answers determines the original sample.
+Indeed the first query is fixed, and knowing the answers so far tells
+us which coordinate to read next, including when to start the appended
+list. Thus the map on bit strings is a bijection and preserves the
+number of ones. Under the product law all strings with the same
+number of ones have the same probability. Consequently the answers
+in this adaptive order are again independent Bernoulli trials of
+parameter $64/n$.
+
+If the exploration stalls at size $t$, every label currently leading
+to an eligible endpoint has already been queried. Hence at least
+$q_t=\ceil{tn/4}$ queries have been made, with exactly $t-1$ positive
+answers before stopping. For a given possible stall size $t$, let $Z$
+count the positive answers in the first $q_t$ positions of the full
+sequence. Stalling at $t$ implies $Z\le t-1$, so its probability is at
+most
+\[
+ \Prb(Z\le t-1)\le 2^{t-1}\E 2^{-Z}
+       =2^{t-1}(1-32/n)^{q_t}\le 2^{t-1}e^{-8t}.
+\]
+Summing this geometric bound over $t\ge1$ gives less than $1/64$.
+By linearity of expectation at most $2n/64=n/32$ roots fail on
+average, regardless of the dependence between roots. The expected
+sample size is at most $(64/n)6jn=384j$. By Markov's inequality the
+probability that either the number of failures exceeds $n/8$ or the
+sample size exceeds $1000j$ is at most $1/4+384/1000<1$. Fix a sample
+meeting both bounds.
+
+\head{Merging components}
+Let $V_+$ be the successful roots. Insert all edges of the sampled
+labels, ignoring their direction, and join each piece internally.
+Count only components meeting $V_+$, and let $h$ be their number.
+Initially $1\le h\le s$. Each counted component $Q$ contains a rich
+set $T$ of size $t\ge j/32$ from one successful exploration. This
+remains true as further edges are added.
+
+Suppose all counted components have size less than $n/4$. For each
+such $Q$ discard from the rows of its $T$ all entries ending in $Q$
+or at a failed root. The number of distinct labels still leading from
+$Q$ to $V_+\setminus Q$ is at least
+\[
+        |D(T)|-t(|Q|+n/8)\ge tn/8\ge jn/256 .
+\]
+Count each of these labels once for its source component $Q$. As
+$|\calD|\le6jn$, some label has at least $h/1536$ distinct source
+components. Add all its edges. Each source is now joined to another
+counted component, though several sources may have the same destination.
+
+To account for this overlap, consider a new counted component containing
+$a$ old counted components, $v$ of which were sources. Its contribution
+to the decrease in $h$ is $a-1$. If $v>0$ then $a\ge2$, so
+$a-1\ge a/2\ge v/2$. The bound $a-1\ge v/2$ also holds for $v=0$.
+Summing gives a decrease of at least $h/3072$. The positive integer
+$h$ starts at most $s$, so after $O(\log(2s))$ such steps some component
+must have size at least $n/4$. Replacing each chosen batch by its
+original difference can only add edges. This proves the claim.
+
+\subsection{Recovering both covers}\label{sec:decode}
+
+\head{From a component to two covers}
+It suffices to reconstruct a set $Z'$ containing the large component.
+Indeed, at least $n/8$ vertices of the component lie on one side.
+For this argument call that side $X$, recording a swap if necessary,
+and let $B$ be its intersection with the component. Choose $T_1\subseteq Y$
+maximal subject to the sets $B^{-1}t$, $t\in T_1$, being pairwise
+disjoint. They all lie in $X^{-1}Y$, so $|T_1||B|\le jn$ and
+$|T_1|\le8j$. For every $y\in Y$, maximality gives
+$b^{-1}y=(b')^{-1}t$ with $b,b'\in B$ and $t\in T_1$. Hence
+$y=b(b')^{-1}t\in Z'(Z')^{-1}T_1$.
+
+Repeat this argument using the full set $Y$ in place of $B$ and
+centres in $X$. Since the disjoint sets $Y^{-1}t$ now have size $n$
+and lie in $Y^{-1}X$, at most $j$ centres are needed. We obtain
+\[
+ Y\subseteq Z'(Z')^{-1}T_1=:Y',\qquad
+ X\subseteq Y'(Y')^{-1}T_2=:X',\qquad |T_2|\le j.                 \tag{7}
+\]
+The encoder chose the second list using the true $Y$. The decoder
+can use its superset $Y'$ in (7), and needs only $Z'$, the two lists
+and the swap bit to recover the covers in their original order.
+In particular $|Y'|\le8j|Z'|^2$ and $|X'|\le j|Y'|^2$.
+
+Fix orders on $G$ and on all finite sets and lists used for indexing.
+One group element costs $\ceil L$ bits, whereas one index in a set
+of size polynomial in $n$ costs $O(\log n)$ bits. We include list
+lengths and discard malformed records. For counting purposes it
+suffices that every target has a record and that each record has
+at most one decoded output.
+
+\head{Large layers, $j>K\log n$}
+Use the $2n$ singleton pieces in Section~\ref{sec:bip}. Send the
+$O(j+\log n)$ original labels and one vertex of the large component.
+Root a spanning tree there and list the remaining vertices with
+parents preceding children. For each child send its parent's index,
+a label index and a sign. A parent $z$ and a signed label $g^{\pm1}$
+give the child $zg^{\pm1}$. This recovers the whole component as $Z'$.
+
+There are at most $2n-1$ tree steps and $|Z'|\le2n$. Both covers
+in (7) have polynomial size in $n$, so the two exact $n$-sets can
+now be sent as lists of indices. Including both centre lists, the
+total cost is at most
+\[
+      A_0\big((j+\log n)L+n\log n\big)
+      \le A_0 jn\left(\frac{1+1/K}{C}+\frac1K\right)
+\]
+for an absolute $A_0$, since $n\ge CL$. Choose $K$ sufficiently large
+and then $C$ sufficiently large to make this at most $jn/16$.
+
+\head{Small layers, $j\le K\log n$}
+Here a tree step for every vertex could cost too much. We first
+reconstruct $P$, use it to group vertices into few pieces, and send
+just one centre per piece of the large component along a tree.
+
+Recover $I$ from the two prime-power codes in (6) and the list for
+$J$ in Section~\ref{sec:encode}. Send the $r=O(j)$ lifts $v_i$ and
+the integer budgets $\min\{\floor{N_i},n^2\}$. To check the cap,
+fix any coset of $I$ meeting $P$ and take a shortest permitted word
+whose value lies in it. If two prefixes gave the same coset, the
+intervening block would be trivial in $G_0/I$. Deleting it
+would preserve the final coset and could only decrease each letter
+count. Thus all prefix cosets, including the empty prefix, are
+distinct. Every prefix is permitted, so the length is less than
+$|P|\le256nj^{30}\le n^2$ for all sufficiently large $n$ in these
+layers. The decoder recovers $P$ by enumerating the capped words
+and multiplying their values on the right by $I$. It needs no
+description of $G_0$.
+
+By Section~\ref{sec:struct}, some right translate $Pa$ contains
+$B_0\subseteq X$ of size at least $n/F(j)$. On each side separately
+choose a maximal disjoint family of sets $B_0^{-1}z$ with $z$ on
+that side. The sets lie in $\D(X)$ on the first side and in
+$X^{-1}Y$ on the second. Thus there are at most $(j^2+j)F(j)$
+centres in total. As in (7), each side is covered by the corresponding
+translates $B_0B_0^{-1}z$. Since $B_0\subseteq Pa$, we can enlarge
+these to $D_0 z$, with $D_0=PP^{-1}$.
+
+Assign each vertex to one covering translate on its own side.
+In each nonempty piece choose a vertex $z_i$ as centre. Any other
+vertex of that piece and $z_i$ both lie in the same $D_0 z$, so the
+piece lies in $D_1 z_i$, where $D_1=D_0D_0^{-1}$. Enlarging $F$ as
+before, the number $s$ of pieces satisfies $s\le F(j)$. In particular
+$\log(2s)=O(j)$ and $s=n^{o(1)}$ uniformly in the small layers.
+
+Section~\ref{sec:bip} gives a list of $O(j)$ original labels. Its
+large component is a union of whole pieces because each is internally
+connected. Contract these pieces and choose a rooted spanning tree
+of the resulting component. Send the list of labels and the root
+centre. For an edge from a parent piece $i$ to a child piece $\ell$,
+the witnessing endpoints have the form $d z_i,e z_\ell$ with $d,e\in D_1$.
+For some listed $g$ we have
+\[
+       (d z_i)^{-1}(e z_\ell)=g^{\pm1}
+       \quad\Longrightarrow\quad z_\ell=e^{-1}d z_i g^{\pm1}.
+\]
+Thus the parent index, a signed label index and two indices in $D_1$
+suffice for a tree step. The decoder forms $Z'=\bigcup_i D_1 z_i$
+over the recovered centres. It needs neither the assignment to pieces
+nor the sample used in the exploration. Since $|D_1|\le |P|^4\le n^8$
+and $|Z'|\le s|D_1|$, this set and both covers in (7) have size
+polynomial in $n$.
+
+\subsection{The probability bound}\label{sec:probability}
+
+\head{Uniform coding bound}
+For a fixed small layer, let $s$ in the count below be the maximum
+number of pieces needed, bounded by $F(j)$. In addition to the subgroup
+codes we used $O(j)$ group elements for the lifts, labels, root and
+two centre lists. Budgets and tree steps take $O(\log n)$ bits each.
+Including lengths and rounding, the logarithm of the number of possible
+ordered cover pairs is bounded by
+\[
+ O\big((j+\log(2C))\lo+(1+s+j)\log n\big)
+      \le \big(O((1+\log(2C))/C)+o(1)\big)jn .                    \tag{8}
+\]
+Indeed $\lo\le n/C$, and $(1+s+j)\log n=o(n)$ uniformly for fixed
+$K,C$. Strings of length at most $b$ have fewer than $2^{b+1}$
+possibilities. Increasing $C$ makes (8) at most $jn/64$ for large $N$.
+
+It remains to count the demands within one pair of covers. For
+moderately large $j$ we will describe $X,Y$ exactly, at a cost
+of order $n\log(2j)$. For bounded $j$ we will instead describe just
+enough cross differences to apply (3).
+
+\head{Inside a cover}
+Take $U=X$ or $Y$ in a small layer. Fix $v=\ceil{n^{2/3}}$ distinct
+origins in $U$ and sample each element of $\D(U)$ independently at
+rate $n^{-1/3}$. For $x\in U$ the $v$ labels $a^{-1}x$ from the
+origins $a$ are distinct. The number $Z_x$ sampled has mean
+$\mu=vn^{-1/3}$. As in the exploration,
+\[
+ \Prb(Z_x<\mu/2)\le 2^{\mu/2}\E 2^{-Z_x}
+       =2^{\mu/2}(1-n^{-1/3}/2)^v\le (2/e)^{\mu/2}.
+\]
+The union bound over $U$ gives $n(2/e)^{\mu/2}=o(1)$. The expected
+sample size is at most $j^2n^{2/3}$ since $|\D(U)|\le j^2 n$.
+By Markov's inequality we can therefore fix a sample of at most
+$4j^2 n^{2/3}$ labels for which every $x\in U$ has $Z_x\ge\mu/2$.
+
+Send the origins and, for each sampled label, one representing pair
+of points of $U$, all as indices in the known cover. This costs
+$O_K((1+j^2)n^{2/3}\log n)=o(n)$ bits uniformly in these layers.
+The decoder forms every product $ag$ of an origin and a sampled
+label, keeping points occurring at least $\mu/2$ times. This retains
+all of $U$. Since each pair contributes to just one point, the
+number retained is at most
+\[
+                  \frac{4v j^2 n^{2/3}}{\mu/2}=8j^2 n .
+\]
+Thus the final choice of $U$ has at most
+$\binom{8j^2n}{n}\le (8ej^2)^n\le(24j^2)^n$ possibilities.
+
+\head{Order of choices}
+Fix $K$ as in Section~\ref{sec:decode}, then an integer $u$ so large
+that $2\log(24j^2)\le j/32$ for every $j\ge u$. Now take $C_0$
+large enough for the large-layer cost and (8), requiring also that
+(8) be at most $n/32$ when $j<u$. This last requirement is possible
+because $u$ is fixed and $(1+\log(2C))/C\to0$. Leave slack in these
+choices, then for each fixed $C\ge C_0$ take $N$ sufficiently large
+to absorb the vanishing terms and ensure $K\log n\ge u$.
+
+For $u\le j\le K\log n$ the log count of exact pairs is at most
+\[
+             jn/64+2n\log(24j^2)+o(n)\le jn/8 .
+\]
+For $j>K\log n$ the direct tree code already gave $jn/16$.
+Keep only disjoint pairs in the given layer. Each demands a single
+colour on at least $jn/2$ nonidentity differences. By (3), for each
+$j\ge u$ the probability of any such demand being met is at most
+$2^{jn/8}2^{1-jn/4}=2^{1-jn/8}$.
+
+\head{Smallest layers}
+For $j<u$ fix a set $A$ of $v=\ceil{\sqrt n}$ origins in $X$. We
+claim that some $E\subseteq Y$ of size at most $v$ satisfies
+$|A^{-1}E|\ge n/2$. Start with $E$ empty. While $|A^{-1}E|<n/2$,
+each origin has more than $n/2$ labels to $Y$ outside $A^{-1}E$.
+There are therefore more than $vn/2$ pairs giving fresh labels.
+Averaging over endpoints gives a $y\in Y$ with more than $v/2$
+such pairs. Their labels are distinct by cancellation at $y$,
+so adjoining $y$ increases $|A^{-1}E|$ by more than $v/2$.
+At most $v$ steps suffice since $v^2\ge n$.
+
+If $X^{-1}Y$ is monochromatic, so is $A^{-1}E$. Inside the two
+covers we need only record $A,E$, at cost $O(\sqrt n\log n)=o(n)$.
+Keep only disjoint witnesses with at least $n/2$ distinct cross
+differences. By (8) and (3), each of these layers contributes at most
+\[
+                2^{n/32+o(n)}2^{1-n/4}\le 2^{1-n/8}.
+\]
+Summing over the layers gives (1). All decoded demands are fixed
+before the colour bits are tested. The auxiliary samples merely
+establish that each target has a description. We never sum over
+exploration histories, subgroups $H$ to be recoloured or prescriptions
+on them. The reduction at the start of this section therefore gives
+both conclusions on the same outcome.
+
+This completes the proof of Proposition~\ref{sim}. \hfill$\square$
+
+\section{Independent inverse orbits}\label{sec:iid}
+We now give each nonidentity inverse orbit an independent fair bit.
+For a fixed set \(U\) of size at least two, let \(q(U)\) be the number
+of orbits in \(\Delta(U)\setminus\{1\}\). Each orbit accounts for at
+most two differences, and just two assignments make all these bits equal.
+Consequently
+\[
+ \Pr(U\text{ bad})=2^{1-q(U)}
+              \le 2^{3/2-|\Delta(U)|/2}.                              \tag{9}
+\]
+Every subset of a bad set is bad. Thus, to prove Theorem~\ref{th}, it
+suffices to exclude bad sets \(A\) of size \(m=C\ell\).
+
+To see what count we need, consider sets with
+\((j-1)m<|\Delta(A)|\le jm\), where \(j\ge2\). Each has at least
+\(jm/2\) differences. By (9), even \(2^{jm/8}\) such sets would
+contribute at most \(2^{3/2-jm/8}\) to the probability of failure.
+For large \(j\) an existing counting theorem suffices. As \(j\)
+decreases, we first locate \(A\) in a small set, called a container,
+and then count the possibilities inside it. For bounded \(j\) we can
+save more by counting only a subset of \(A\) that still has many
+differences. We call this subset a witness.
+
+The main cost in describing the container is specifying the locations
+of several translates in \(G\). The next lemma lets us recover many
+of these locations from one of them. We adapt the exploration of
+\cite{cfpy} and the description of translates in \cite{sn}.
+
+\subsection{Connecting a partitioned set}
+This is the one-set version of Section~\ref{sec:bip}. We include
+the details to make the independent argument self-contained at this
+step. We now read differences from the square array \(A\times A\),
+so there are \(m\) rows and at most \(jm\) original labels.
+
+\begin{lemma}\label{merge}
+Suppose \(A\) is an \(m\)-set, \(m\ge64\), partitioned into \(s\ge1\)
+nonempty pieces, and \(|\Delta(A)|\le jm\), with \(1\le j\le m\) integral.
+There is a list of \(O(j+\log(2s))\) differences such that the following
+undirected graph has a component \(B\) of size at least \(m/4\).
+Join all pairs within each piece. For every listed \(g\), also join \(x\)
+to \(y\) whenever \(x^{-1}y=g\).
+\end{lemma}
+
+\begin{proof}
+We first choose \(O(j)\) differences so that most vertices belong to
+components from which many distinct labels are available. We then use
+the partition to reduce the number of these components to at most \(s\).
+Each further choice will merge a fixed fraction of them until one is
+large enough.
+
+\head{Refining the labels}
+Form the array with entry \(x^{-1}y\) in row \(x\), column \(y\) of
+\(A\times A\), including the diagonal. A frequent difference could
+occur in all \(m\) rows. To limit its multiplicity, divide the occurrences
+of each difference into batches of \(\floor{m/j}\), with at most one
+smaller batch. Give every batch a distinct refined label. Their set
+\(\calD\) satisfies
+\[
+ |\calD|\le \frac{m^2}{\floor{m/j}}+|\Delta(A)|\le 3jm,
+\]
+since \(\floor{m/j}\ge m/(2j)\). Each refined label occurs in at most
+\(m/j\) rows, and each row still has \(m\) distinct labels by cancellation.
+For \(T\subseteq A\), write \(D(T)\) for the set of refined labels in
+the rows of \(T\). Call \(T\) rich if \(|D(T)|\ge |T|m/2\).
+
+\head{Growing a rich set}
+Suppose \(T\) is rich and \(1\le t=|T|<j/32\). Call \(y\) eligible if
+its row contains at least \(m/2\) labels outside \(D(T)\). Then \(y\)
+lies outside \(T\) and \(T\cup\{y\}\) is rich. Each ineligible row
+contains more than \(m/2\) entries from \(D(T)\), and there are at
+most \(|D(T)|m/j\) such entries in the entire array. Hence the number
+of ineligible vertices is at most
+\[
+                     2|D(T)|/j\le 2tm/j\le m/8 .
+\]
+Delete the columns of those vertices from the rows of \(T\). This
+removes at most \(tm/8\) entries, so at least \(tm/2-tm/8\ge tm/4\)
+distinct labels lead from \(T\) to eligible vertices.
+
+\head{A common sample}
+Independently select each refined label with probability \(p=64/m\).
+For each root \(x\in A\) separately, start with \(T=\{x\}\), which is
+rich. While \(|T|<j/32\), query a previously unexamined label leading
+from \(T\) to an eligible vertex \(y\). Use fixed orders to choose the
+label and one such endpoint. If the label was selected, adjoin \(y\)
+to \(T\). The selected edges therefore connect \(T\) to \(x\).
+The root succeeds on reaching \(|T|\ge j/32\), possibly at the start.
+It fails if no further query is possible before then.
+
+For a fixed root the next label is determined by earlier answers and
+has a fresh independent selection bit. After stopping, read all remaining
+bits in a fixed order. This gives a sequence of independent Bernoulli
+trials of parameter \(p\) for that root. Other roots use the same
+sample, each keeping its own record of queries.
+
+If the exploration fails at size \(t\), it has queried every label
+currently leading to an eligible vertex, hence at least
+\(n_t=\ceil{tm/4}\) labels. Exactly \(t-1\) queries succeeded before
+the stop. Thus failure at \(t\) implies that the first \(n_t\) trials
+contain at most \(t-1\) successes. For their success count \(Z\),
+Markov's inequality gives
+\[
+ \Pr(Z\le t-1)\le 2^{t-1}\E 2^{-Z}
+        =2^{t-1}(1-p/2)^{n_t}\le 2^{t-1}e^{-8t}.
+\]
+Summing over \(t\ge1\) gives \(e^{-8}/(1-2e^{-8})<1/64\).
+By linearity of expectation at most \(m/64\) roots fail on average,
+and the expected sample size is at most \(3jmp=192j\). The probability
+of more than \(m/8\) failures or more than \(400j\) selected labels
+is at most \(1/8+192/400<1\). Fix a sample obeying both bounds.
+
+\head{Merging components}
+Add all selected edges without orientation and join each piece
+internally. Let \(R\) denote the successful roots. Count only components
+meeting \(R\), of which there are at most \(s\). Each contains the
+rich set reached from one of its successful roots. This remains true
+after any further edges are added.
+
+Suppose all \(h\) counted components have size below \(m/4\). In one
+such component \(B'\), take a rich set \(T\) of size at least \(j/32\).
+The vertices outside \(R\setminus B'\) lie in \(B'\) or among the
+at most \(m/8\) failures. As in the column deletion above, the number
+of labels from \(T\) into \(R\setminus B'\) is at least
+\[
+ |D(T)|-|T|\,|A\setminus(R\setminus B')|
+       \ge |T|(m/2-m/4-m/8)\ge jm/256.
+\]
+Count each label once per source component. Averaging over at most
+\(3jm\) labels gives one with crossings from at least \(h/768\)
+different sources. Add all its edges.
+
+Several crossings may merge the same components. To count the actual
+decrease, consider a new counted component containing \(a\) old counted
+components, \(v\) of which were sources. Its contribution to the
+decrease is \(a-1\). If \(v>0\), the endpoint of a crossing belongs to
+a different old counted component, so \(a\ge2\) and \(a-1\ge a/2\ge v/2\).
+The bound \(a-1\ge v/2\) also holds for \(v=0\). On summing, \(h\)
+decreases by at least \(h/1536\). Since \(h\) starts at most \(s\)
+and stays positive, after \(O(\log(2s))\) choices some component has
+size at least \(m/4\). Replacing each refined label by its original
+difference only adds edges.
+\end{proof}
+
+\subsection{A tree of pieces}
+Set \(T=\floor{\log\ell}\) and fix an absolute constant \(K\ge1\).
+Assume (I) and take \(m=C\ell\) for a fixed integer \(C\ge1\).
+Throughout this subsection \(1\le j\le KT\) is integral,
+\(|A|=m\) and \(|\Delta(A)|\le jm\).
+
+\begin{prop}\label{container}
+Under (I), such sets \(A\) are covered by a family of at most
+\(2^{a(j+\log(2C))\ell}\) containers, each of size at most \(L^{12}\).
+Here \(a\) depends only on \(b,K\), and \(N\) is sufficiently large in terms
+of \(b,K,C\). Each target lies wholly in one container.
+\end{prop}
+\begin{proof}
+We construct a description from which one can recover a set containing
+\(A\). Fix an ordering of \(G\) throughout, so that a group element
+costs \(\ceil L\) bits and any known finite subset inherits an ordering.
+
+\head{A common set of translates}
+We recall the reduction of \cite[Lemma 2.1]{sn} with the present
+parameters. The popular products argument of Section~\ref{sec:struct}
+applies with \(n=m\) and with \(j\) here as the bound on
+\(|\Delta(A)|/m\). Explicitly, put \(\rho=1/(2j)\) and let
+\[
+ f(g)=|\{(a,b)\in A^2:ab^{-1}=g\}|,\qquad S=\{g:f(g)\ge\rho m\}.
+\]
+The identity \(ab^{-1}=cd^{-1}\) is equivalent to
+\(c^{-1}a=d^{-1}b\), so Cauchy--Schwarz gives
+\(\sum_g f(g)^2\ge m^4/|\Delta(A)|\ge m^3/j\).
+Outside \(S\) the contribution is at most \(\rho m\sum_g f(g)=\rho m^3\).
+As \(f\le m\), this gives \(|S|\ge \rho m\). Also \(1\in S=S^{-1}\).
+
+For each product in \(S^i\) fix one factorisation and represent its
+factors in all possible ways as \(a_k b_k^{-1}\). The record
+\[
+             (a_1,b_1^{-1}a_2,\ldots,b_{i-1}^{-1}a_i,b_i)
+\]
+recovers the product by multiplying the first \(i\) entries and then
+the inverse of the last. Its fixed factors and \(a_1\) now determine
+\(b_1\), then \(a_2\) from the first intervening difference, and so on.
+For \(SA\) the analogous record is \((a_1,b_1^{-1}a)\) with \(a\in A\).
+Thus
+\[
+ |S^i|(\rho m)^i\le m^2(jm)^{i-1},\qquad |SA|\rho m\le m(jm).
+\]
+In particular \(|S^i|\le 2^imj^{2i-1}\) and \(|SA|\le2mj^2\).
+
+Put \(R=S^2\). Choose a maximal disjoint family \(Sx\) with centres
+\(x\in X\subseteq A\). Every \(Sa\), \(a\in A\), meets one of these,
+giving \(A\subseteq RX\) and \(|X|\le |SA|/|S|\le4j^3\).
+Similarly a maximal disjoint family of \(zS\) with centres
+\(z\in Z_0\subseteq S^4\) gives \(R^2\subseteq Z_0R\) and
+\(|Z_0|\le |S^5|/|S|\le64j^{10}\). Adjoining inverses and \(1\) gives a
+symmetric covering set inside \(R^3\) of size at most \(129j^{10}\).
+Thus \(R\) is a \(129j^{10}\)-approximate group and
+\(|R^4|=|S^8|\le256mj^{15}\).
+
+Apply \cite[Theorem 1.1(1) and \S2.2]{gupta} as in \cite[\S2]{sn}.
+By inverting the cover we obtain \(R\subseteq PW^{-1}\), where
+\(P=P^{-1}\subseteq R^4\) consists of words in \(r\) generators and
+their inverses, multiplied on the right by a subgroup \(I\) normalised
+by those generators. Each index has its own length budget, counting
+both signs together. For absolute \(c,d\),
+\[
+             I\subseteq P,\qquad r+\log(2|W|)\le c(\log(2j))^d .
+\]
+Since \(A\subseteq PW^{-1}X\), assign each element to one of the
+covering right translates and discard empty pieces. For each piece
+\(A_i\subseteq Pz_i\) choose a centre \(a_i\in A_i\). Writing
+\(x=pz_i\) and \(a_i=p'z_i\) gives \(xa_i^{-1}=p(p')^{-1}\), so
+\[
+        A_i\subseteq D a_i,\qquad D=PP^{-1},\qquad s\le4j^3|W|,
+\]
+where \(s\) counts the pieces. We have
+\(|P|\le256C\ell(KT)^{15}\le L^2\) eventually, hence \(|D|\le L^4\).
+Also \(\log(2s)=O(j)\) since \((\log(2j))^d=O(j)\), while
+\(\log(2s)=o(\log L)\) uniformly since \(j\le KT\).
+The first estimate controls how many differences we will need.
+The second controls how many pieces the tree may have.
+
+\head{Describing \(D\)}
+Hypothesis (I) enters at this point. Starting at the trivial subgroup,
+adjoin generators of \(I\) one at a time, insisting on strict increases
+until reaching \(I\). Each step at least doubles the order. Record the
+last subgroup of order at most \(L\) by its index among at most \(N^b\)
+possibilities. If \(|I|>L\), record the next generator and all subsequent
+ones. After crossing \(L\), there are at most \(\log(256Cj^{15})\)
+further steps since \(|I|\le256C\ell j^{15}\). This recovers \(I\)
+at a cost of \(O_b((j+\log(2C))L)\) bits.
+
+Record also the \(r=O(j)\) generators defining \(P\) and their integer
+budgets rounded down and capped at \(\floor{L^2}\). To see why the cap
+suffices, work modulo \(I\) in the subgroup generated by \(I\) and
+these generators. In any coset represented in \(P\), take a shortest
+permitted word. Its prefix cosets, including the empty prefix, are all
+distinct. If two agreed, deleting the intervening segment would preserve
+the coset and could only reduce the letter counts. Every prefix itself
+is permitted, so there are at most \(|P|\) prefix cosets. Thus the word
+has length less than \(L^2\). Enumerating the capped words and multiplying
+by \(I\) recovers \(P\), hence \(D\), at an additional cost of
+\(O(j(L+\log L))\) bits.
+
+\head{Recovering the centres along a tree}
+Storing every \(a_i\) separately would cost up to \(s\ceil L\) bits.
+Instead, apply Lemma~\ref{merge} and store the resulting
+\(O(j+\log(2s))=O(j)\) group elements. Each piece is connected, so
+the component \(B\) of size at least \(m/4\) is a union of whole pieces.
+Contract these pieces, choose a rooted spanning tree of the resulting
+connected graph and store the root centre. For an edge from parent
+\(i\) to child \(k\), there are endpoints \(d a_i\) and \(d'a_k\)
+with \(d,d'\in D\) and a listed \(g\) such that
+\[
+        (d a_i)^{-1}(d'a_k)=g^{\pm1},
+        \qquad\text{hence}\qquad a_k=(d')^{-1}d\,a_i g^{\pm1}.
+\]
+The sign accounts for traversing an undirected edge in either direction.
+Number the pieces in an order with parents before children. For each
+child it now suffices to give its parent index, two indices in \(D\)
+and a signed index in the list. Since \(|D|\le L^4\) and \(s=L^{o(1)}\),
+all tree entries together cost \(O(s\log L)=o(L)\) bits. The recovered
+centres give a set \(Z=\bigcup_i D a_i\), with the union over the tree,
+such that \(B\subseteq Z\) and \(|Z|\le sL^4\).
+
+\head{Covering the rest of \(A\)}
+Choose a maximal \(X'\subseteq A\) for which the sets \(B^{-1}x\),
+\(x\in X'\), are disjoint. They all lie in \(\Delta(A)\) and have
+size \(|B|\), whence \(|X'|\le jm/|B|\le4j\). Record these centres
+in full. For every \(a\in A\), maximality gives
+\(b_1^{-1}a=b_2^{-1}x\) for some \(b_1,b_2\in B\) and \(x\in X'\).
+It follows that
+\[
+          A\subseteq BB^{-1}X'\subseteq ZZ^{-1}X',
+          \qquad |ZZ^{-1}X'|\le4js^2L^8\le L^{12}
+\]
+for sufficiently large \(N\). The last set is our container. Its
+construction needs only \(Z\) and \(X'\), so the description omits
+all membership lists for the pieces and for \(B\).
+
+Including lengths, the total cost is \(O_{b,K}((j+\log(2C))L)\) bits.
+There are fewer than \(2^{v+1}\) binary strings of length at most \(v\).
+Keeping only descriptions giving sets of size at most \(L^{12}\) and
+using \(L\le2\ell\) proves the asserted count.
+\end{proof}
+
+\subsection{Counting witnesses and targets}
+\begin{proof}[Proof of Theorem~\ref{th}]
+We first fix \(K\) by
+handling \(j>KT\), then choose a constant \(u\) separating two
+ways of counting inside containers. We will take \(C\) sufficiently
+large after fixing these cutoffs.
+
+\head{Large doubling}
+By \cite[Theorem 1.2]{cfpy}, applied after inversion if necessary,
+the number of \(m\)-sets with \(|\Delta(A)|\le jm\) is at most
+\(N^{O(j+\log m)}(O(j))^m\). Since \(j\le m\) and
+\(\log m=\log C+\log\ell\le 2T\) eventually for each fixed \(C\),
+the logarithm of this count is at most
+\[
+                       c_1(j+T)L+c_1mT
+\]
+for an absolute \(c_1\). Fix an integer \(K\ge32(c_1+1)\) and require
+\(C\ge64(c_1+1)\). If \(j>KT\), dividing this last bound by \(jm\)
+gives at most
+\[
+       \frac{2c_1}{C}\left(1+\frac1K\right)+\frac{c_1}{K}\le\frac18
+\]
+since \(L\le2\ell\). This fixes \(K\) in Proposition~\ref{container},
+and hence fixes \(a=a(b,K)\) independently of \(C\).
+
+\head{Counting inside one container}
+We need a count that works for the full set and also for a shorter
+witness. Fix \(Y\subseteq G\) with \(|Y|\le L^{12}\), take integers
+\(\ell\le h\le m\) and \(1\le k\le KT\), and put \(\lambda=2048T\).
+We have \(64\lambda^2\le h\le2^\lambda\) for sufficiently large \(N\).
+The number of \(h\)-sets \(U\subseteq Y\) with \(|\Delta(U)|\le kh\)
+is at most
+\[
+       |Y|^{\floor{h/\lambda}+512k\lambda^2}(96k)^h
+              \le 2^{h/64+\ell}(96k)^h .                              \tag{10}
+\]
+
+To prove this, follow the sampling argument of \cite[Lemma 6.1]{sn}.
+The aim is to describe a set of \(O(kh)\) candidates containing \(U\).
+Choose \(V\subseteq U\) of size \(v=\floor{h/\lambda}\) and sample
+a set \(F\subseteq\Delta(U)\) by independent inclusion with probability
+\(p=64\lambda^2/h\). For each \(x\in U\) the \(v\) labels \(y^{-1}x\)
+with \(y\in V\) are distinct. Their sampled count \(Z_x\) therefore
+satisfies
+\[
+        \E 2^{-Z_x}=(1-p/2)^v\le e^{-pv/2}\le e^{-16\lambda},
+\]
+using \(v\ge h/(2\lambda)\). By Markov's inequality and a union bound,
+\[
+ \Pr(\text{some }Z_x<10\lambda)
+       \le h\,2^{10\lambda}e^{-16\lambda}
+       \le (2^{11}e^{-16})^\lambda<1/4.
+\]
+Also \(\E|F|\le64k\lambda^2\), so with probability at least \(3/4\)
+we have \(|F|\le256k\lambda^2\). Fix a sample satisfying both
+requirements.
+
+Record the \(v\) elements of \(V\) and, for each label in \(F\), a
+pair of elements of \(Y\) representing it. Pad the list of pairs to
+length \(256k\lambda^2\) by repetition and discard duplicate labels
+when recovering \(F\). This accounts for the power of \(|Y|\) in (10).
+Now retain all points of \(Y\) occurring at least \(10\lambda\) times
+among the products \(yg\), \((y,g)\in V\times F\). These include every
+\(x\in U\) since \(x=y(y^{-1}x)\). Their number is at most
+\[
+          \frac{|V||F|}{10\lambda}
+          \le\frac{(h/\lambda)256k\lambda^2}{10\lambda}\le32kh.
+\]
+There are at most \(\binom{32kh}{h}\le(32ek)^h\le(96k)^h\)
+ways to choose \(U\) among them.
+Finally \(12\log L\le24T\) eventually, so the logarithm of the cost
+of recording \(V\) is at most \(24Th/\lambda\le h/64\). The pairs
+cost \(O(k\lambda^2\log L)=O_K(T^4)=o(\ell)\) bits. This proves (10).
+
+\head{Intermediate doubling}
+Fix an integer \(u\ge2\) large enough that \(\log(96j)\le j/16\)
+for all \(j\ge u\). Increase the lower bound on \(C\) so that
+\[
+           a(u+\log(2C))+1\le C/32,\qquad \log(96uC)\le C/16 .
+\]
+Both hold for all sufficiently large \(C\) because \(a\) and \(u\)
+are already fixed. Take any such \(C\) and then \(N\) sufficiently
+large in terms of \(b,C\).
+
+For \(u\le j\le KT\), use Proposition~\ref{container} and apply (10)
+with \(h=m\), \(k=j\) inside every container. The log count of
+\(m\)-sets with \(|\Delta(A)|\le jm\) is at most
+\[
+  [a(j+\log(2C))+1]\ell + m/64 + m\log(96j)
+     \le jm/32+m/64+jm/16\le jm/8 .
+\]
+Indeed the bracket is at most \(j/u\) times its value at \(u\).
+For every \(A\) with \(|\Delta(A)|>um\), put
+\(j=\ceil{|\Delta(A)|/m}\), so \(u<j\le m\).
+The large and intermediate estimates, together with (9) and
+\(|\Delta(A)|> (j-1)m\ge jm/2\), bound the probability of a bad set
+in each such layer by \(2^{3/2-jm/8}\).
+
+\head{Bounded doubling}
+When \(|\Delta(A)|\le um\), the factor \((96u)^m\) in (10) can exceed
+the saving from (9). We reduce its exponent by finding a witness
+\(U\subseteq A\) with \(|U|=\ell\) and \(|\Delta(U)|\ge3m/4\).
+
+Start with one point. Suppose the set \(U_i\) of \(i\) points chosen
+so far has fewer than \(3m/4\) differences. For each \(x\in U_i\),
+the \(m\) differences \(x^{-1}y\) with \(y\in A\) are distinct, so
+more than \(m/4\) lie outside \(\Delta(U_i)\). Summing over \(x\)
+and averaging over \(y\) gives a \(y\) with at least \(i/4\) new
+differences. These are distinct for this fixed \(y\), and \(y\)
+necessarily lies outside \(U_i\). Adjoin it. If the threshold has
+not been reached earlier, the gain by step \(\ell\) is at least
+\[
+                 \sum_{i=1}^{\ell-1}i/4
+                    =\ell(\ell-1)/8\ge3m/4,
+\]
+since \(m=C\ell\) and \(C\) is fixed. If it is reached earlier, pad
+the witness with arbitrary remaining elements of \(A\).
+
+Use the containers for \(A\) with parameter \(j=u\). Inside one such
+container the witness satisfies \(|\Delta(U)|\le um=uC\ell\).
+Thus (10) applies with \(h=\ell\), \(k=uC\), since \(uC\le KT\)
+eventually. The logarithm of the total number of witnesses is at most
+\[
+   [a(u+\log(2C))+1]\ell+\ell/64+\ell\log(96uC)
+                 \le m/32+\ell/64+m/16\le m/8 .
+\]
+Every bad \(A\) in this range gives a bad witness. Counting just the
+witnesses with at least \(3m/4\) differences, (9) gives a total
+probability at most \(2^{m/8}2^{3/2-3m/8}=2^{3/2-m/4}\).
+All the containers and candidate witnesses can be listed before the
+colour bits are chosen. Summing this bound and the at most \(m\)
+remaining layer bounds gives
+\[
+ \Pr(M(G,c)\ge m)\le (m+1)2^{3/2-m/8}
+                     \le4(m+3)2^{-\floor{m/8}}.
+\]
+\end{proof}
+
+\section{The threshold for abelian and linear groups}\label{sec:families}
+We keep the independent inverse-orbit bits of Theorem~\ref{th}.
+For both families the upper bound will follow by counting subgroups
+of order at most $L$. For the converse we look inside a single
+elementary abelian subgroup. If its rank is $r$, the following lemma
+gives a clique of order comparable to $r\log r$. It is important that
+the prime may change from one group to the next.
+
+\subsection{A box over a varying prime}
+\begin{lemma}\label{uniform}
+Suppose $G$ contains an additive copy of $\F_p^r$. For every sufficiently
+large $r$, uniformly over primes $p$, the probability of having no clique of
+size at least $r\log r/80$ is at most $p^{-r/2}/(1-p^{-r/2})$.
+The same bound holds for independent sets.
+\end{lemma}
+\begin{proof}
+On restriction to a subgroup, each inverse orbit is still a whole
+orbit of the original group. Thus the induced graph on $\F_p^r$ has
+independent fair bits indexed by the pairs $\{x,-x\}$ for $x\ne0$,
+with singletons allowed. We work in this additive group throughout.
+
+\head{Choosing the set}
+We want many points whose pairwise differences require few bits.
+A subspace of dimension $k$ has this property, but its size jumps
+by a factor of $p$ when $k$ increases by one. We fill just part of
+the last coordinate to keep the size within a constant factor of
+our target. Put
+\[
+ m_0=\floor{r\log r/32},\qquad
+ k=\ceil{\log_p m_0},\qquad u=p^{k-1},\qquad t=\floor{m_0/u}.
+\]
+For $r\ge 2^{32}$ we have $r\le m_0\le r^2$, whence
+$1\le k\le 2\log r+1\le r/8$. Since $u<m_0\le pu$, we have
+$1\le t\le p$. In $\F_p^k$ take
+\[
+ B=\F_p^{k-1}\times\{0,\ldots,t-1\}.
+\]
+The inequalities $tu\le m_0<(t+1)u\le2tu$ give
+$|B|>m_0/2\ge r\log r/80$. The last coordinates of $B-B$ are
+the residues of the consecutive integers from $1-t$ to $t-1$, so
+\[
+                    |B-B|=u\min(p,2t-1)\le 2m_0.
+\]
+When $m_0=p^k$ we have $t=p$ and the box is a whole space.
+When $t=1$ it lies in a proper subspace. The argument below counts
+linear injections of the ambient space in either case.
+
+\head{The second moment}
+Let $\mathcal I$ be the set of linear injections
+$\phi\colon\F_p^k\to\F_p^r$. Write $S_\phi$ for the set of orbits
+of the nonzero elements of $\phi(B-B)$. Then $\phi(B)$ is a clique
+exactly when all bits in $S_\phi$ are one, an event denoted by $E_\phi$.
+Every injection preserves equality and negation, so $s=|S_\phi|$ is
+independent of $\phi$. If $Z$ counts the successful injections, then
+\[
+ \E Z=|\mathcal I|2^{-s},\qquad
+ \Pr(E_\phi\cap E_\psi)=2^{-|S_\phi\cup S_\psi|}
+                        =2^{-2s+|S_\phi\cap S_\psi|}.
+\]
+Summing over ordered pairs and dividing by $(\E Z)^2$ gives
+\[
+ \frac{\mathrm{Var}(Z)}{(\E Z)^2}
+    =\E_{\phi,\psi}\bigl(2^{|S_\phi\cap S_\psi|}-1\bigr),
+\]
+where the injections on the right are independent and uniform.
+The formula includes pairs giving the same box.
+
+Write $i=\dim(\im\phi\cap\im\psi)$. Both images contain the negative
+of each of their elements. Thus every common orbit has a nonzero
+representative in the intersection, and distinct orbits use distinct
+representatives. Together with the size bound on $B-B$ this gives
+\[
+                 |S_\phi\cap S_\psi|\le\min(p^i-1,2m_0).
+\]
+In particular $i=0$ contributes zero to the variance ratio.
+
+\head{How often the images meet}
+Fix $\phi$. The image of $\psi$ is uniform over the $k$-dimensional
+subspaces since each admits the same number of ordered bases.
+For $1\le a\le k$, an ordered independent $a$-tuple in an
+$n$-dimensional space can be chosen in
+$\prod_{v=0}^{a-1}(p^n-p^v)$ ways, by avoiding the span at each step.
+All such tuples in $\F_p^r$ have the same chance of lying in $\im\psi$,
+since a change of basis carries any one to any other. Dividing the
+number of tuples in a $k$-space by their total number therefore gives
+the probability for one fixed tuple. If $i\ge a$, some tuple from
+$\im\phi$ lies in $\im\psi$. There are at most $p^{ka}$ candidates, so
+\[
+ \Pr(i\ge a)\le p^{ka}\prod_{v=0}^{a-1}
+  \frac{p^k-p^v}{p^r-p^v}
+ \le p^{ka}p^{a(k-r)}=p^{-a(r-2k)}.
+\]
+The second inequality uses $(p^k-p^v)/(p^r-p^v)\le p^{k-r}$.
+
+\head{Balancing the two estimates}
+To compare the number of shared bits with this probability, we need
+a bound linear in $a$. We claim that
+\[
+                      k\min(p^a,2m_0)\le2am_0.
+\]
+For $a=k$ use the second term in the minimum. For $a<k$ the sequence
+$p^j/j$ is nondecreasing for $j\ge1$, since $pj\ge j+1$. Hence
+\[
+ \frac{k p^a}{a}\le\frac{k}{k-1}p^{k-1}\le2u<2m_0.
+\]
+As $k\log p\ge\log m_0\ge\log r$, at $i=a$ the overlap is at most
+\[
+             \frac{2am_0}{k}\le\frac{ar\log r}{16k}
+                               \le\frac{ar\log p}{16}.
+\]
+Thus the factor $2^{|S_\phi\cap S_\psi|}$ is at most $p^{ar/16}$.
+Using $\Pr(i=a)\le\Pr(i\ge a)$ and $k\le r/8$, Chebyshev's inequality
+now gives
+\[
+ \Pr(Z=0)\le\frac{\mathrm{Var}(Z)}{(\E Z)^2}
+ \le\sum_{a=1}^k p^{-a(r-2k)+ar/16}
+ \le\sum_{a\ge1}p^{-ar/2}
+ =\frac{p^{-r/2}}{1-p^{-r/2}}.
+\]
+Absence of a clique of the stated size forces $Z=0$. Interchanging
+the two bit values preserves their joint law and gives the assertion
+for independent sets.
+\end{proof}
+
+\subsection{Abelian groups}\label{sec:abelian}
+\begin{proof}[Proof of Theorem~\ref{abel}]
+The same integer controls the number of choices for an embedding
+into $G$ and the rank available in Lemma~\ref{uniform}. To see this,
+write the invariant factor decomposition as
+\[
+ G\simeq C_{n_1}\times\cdots\times C_{n_s},
+ \qquad 1<n_1\mid n_2\mid\cdots\mid n_s,
+\]
+where $C_n$ is cyclic of order $n$. One generator per factor suffices.
+For any prime $p\mid n_1$, the quotient $G/pG$ is $\F_p^s$, so every
+generating set has at least $s$ elements. Thus $s=r(G)=r$.
+Each factor also has exactly $p$ elements killed by $p$, giving
+an actual subgroup $G[p]\simeq\F_p^r$. We will use this subgroup
+for the lower bound.
+
+\head{Sufficiency}
+Fix an abelian group $H$ of order $h$ and write it as a product
+of cyclic groups of orders $m_j$. A homomorphism from $C_{m_j}$
+to $C_n$ is determined by an element killed by $m_j$, of which
+there are $\gcd(m_j,n)$. Therefore
+\[
+ |\Hom(H,C_n)|=\prod_j\gcd(m_j,n)\le\prod_j m_j=h,\qquad
+ |\Hom(H,G)|\le h^r.
+\]
+This counts every subgroup isomorphic to $H$ at least once, since
+each occurs as the image of an embedding.
+
+If $h=\prod_{\ell\mid h}\ell^{e_\ell}$, with $\ell$ running over
+primes, the isomorphism type of $H$ is specified by a partition of
+each $e_\ell$. There are at most $2^{e_\ell}$ such partitions, since
+even ordered compositions can be specified by cuts between successive
+ones in a row of $e_\ell$ ones. The total number of types is at most
+$\prod_{\ell\mid h}2^{e_\ell}\le h$, also valid for $h=1$. Hence
+\[
+          s_L(G)\le\sum_{h\le L}h^{r+1}\le L^{r+2}.
+\]
+If $r=O(L/\log L)$, then $\log s_L(G)\le(r+2)\log L=O(L)$.
+This gives (I) with a fixed exponent along the sequence, so
+Theorem~\ref{th} yields the required bound with high probability.
+
+\head{Necessity}
+If the rank condition fails, choose a subsequence on which
+$r\log L/L\to\infty$. Eventually $L/\log L\le r\le L$, the upper
+bound following from $p^r\le |G|$. Taking logarithms shows that
+$\log r/\log L\to1$. Consequently
+\[
+              \frac{r\log r}{L}
+           =\frac{r\log L}{L}\frac{\log r}{\log L}\longrightarrow\infty.
+\]
+For each fixed $C$ the clique size in Lemma~\ref{uniform} eventually
+exceeds $CL$. The failure probability tends to zero since $r\to\infty$,
+even if the prime chosen above varies. Thus $M/L\to\infty$ in
+probability along this subsequence, ruling out any single $C$ for
+the full sequence.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{q}]
+For $D_n=\operatorname{lcm}(1,\ldots,2^{2^n})$ and
+$G_n=(\Z/D_n\Z)^n$, the decomposition above gives $r=n$.
+The last integer in the least common multiple divides $D_n$, so
+$L=n\log D_n\ge n2^n$. As $(\log x)/x$ is eventually decreasing,
+\[
+                \frac{n\log L}{L}
+                \le\frac{n+\log n}{2^n}\longrightarrow0.
+\]
+Theorem~\ref{abel} gives positive probability of the required graph
+for all sufficiently large $n$. Increasing the constant covers the
+finitely many remaining values. This answers \cite[Question~12.6]{schild}
+and also follows from \cite[Corollary~1.4]{qli}.
+\end{proof}
+
+\subsection{Linear groups}\label{sec:linear}
+\begin{proof}[Proof of Theorem~\ref{linear}]
+Let $F=\F_q$ with $q=p^f$ and put $A=\GL_d(q)$. Throughout the
+proof $N=|G|$ and $L=\log N$ refer to the group in the theorem,
+even when we count subgroups of the larger group $A$.
+
+\head{An elementary abelian subgroup in all four groups}
+Put $a=\floor{d/2}$ and $b=d-a$. For $X$ an $a$ by $b$ matrix over
+$F$, let
+\[
+             u(X)=\begin{pmatrix}I_a&X\\0&I_b\end{pmatrix}.
+\]
+These matrices have determinant one and satisfy $u(X)u(Y)=u(X+Y)$.
+The only scalar among them is the identity, so the subgroup remains
+isomorphic to the additive matrix space in both projective quotients.
+Each entry of $X$ has $f$ independent coordinates over $\F_p$.
+We therefore have a copy of $\F_p^r$ in $G$ with $r=fab$.
+As $ab=\floor{d^2/4}\ge d^2/5$ for $d\ge2$, the bounds
+$p^r\le |G|\le |A|\le q^{d^2}$ give
+\[
+ d^2\log q/5\le r\log p\le L\le\log|A|\le d^2\log q.
+ \tag{11}
+\]
+In particular $\log|A|\le5L$ and $d\le\sqrt{5L}$. The factor $f$
+in $r$ is essential here. Passing to a larger extension of a fixed
+prime field increases the rank in proportion to $\log q$.
+
+\head{Necessity}
+If the lower limit is zero, pass to a subsequence on which
+$\log p=o(\log L)$. By (11),
+\[
+                \frac{L}{5\log p}\le r\le\frac{L}{\log p}.
+\]
+Thus $r\to\infty$ and $\log r\sim\log L$, since eventually
+$L/(5\log L)\le r\le L$. In particular
+$r\log r/L\ge(\log r)/(5\log p)\to\infty$.
+Lemma~\ref{uniform} again gives $M/L\to\infty$ in probability
+along this subsequence.
+
+\head{The counting problem for sufficiency}
+Put $D=L+r\log L$. We will bound $s_L(G)$ by $2^{O(D)}$.
+To allow for preimages under the map from $\SL_d(q)$ to $\PSL_d(q)$
+we first count subgroups of $A$ of order at most $L^3$.
+There are two separate issues. For one abstract group $H$ we must
+bound the number of ways it can occur inside $A$. Then we must count
+how many different isomorphism types $H$ can occur. We use the first
+bound again in the proof of the second.
+
+\head{Restricting a representation}
+Fix $H$ of order at most $L^3$ and let $P$ be a Sylow $p$-subgroup.
+Put $z=3\log L/\log p$. Starting from the trivial subgroup of $P$,
+adjoin elements outside the current subgroup until we generate $P$.
+Every step increases the order by a factor of at least $p$, so
+$\log_p |P|\le z$ bounds the number of steps. Fix such a generating
+list. A homomorphism $H\to A$ is an action of $H$ by linear maps on
+$F^d$, and its restriction to $P$ is determined by at most $\floor z$
+matrices in $A$. This gives at most $|A|^{\floor z}$ restrictions.
+If $p>|H|$ the list is empty.
+
+Fix a restriction and write $W$ for $F^d$ with that $P$-action.
+All extensions $V$ to $H$ occur as direct summands of the same
+$H$-module
+\[
+                  U=F[H]\otimes_{F[P]}W.
+\]
+Indeed, choose representatives $t$ for the left cosets $tP$.
+As a vector space $U$ is a direct sum of copies $t\otimes W$, one
+for each coset, with $tu\otimes w=t\otimes uw$ for $u\in P$.
+The action of $H$ is by left multiplication on the first factor.
+For a particular extension $V$ consider the two maps
+\[
+ \begin{aligned}
+ \pi\colon U&\longrightarrow V,& h\otimes w&\longmapsto hw,\\
+ \iota\colon V&\longrightarrow U,&
+ v&\longmapsto\frac{1}{[H:P]}\sum_{tP\in H/P}t\otimes t^{-1}v .
+ \end{aligned}
+\]
+The tensor relation makes $\pi$ well defined because $V$ restricts
+to $W$. It also shows that replacing $t$ by $tu$ leaves the summand
+in $\iota$ unchanged. For $g\in H$, replacing $t$ by $gt$ permutes
+the cosets, and $(gt)^{-1}gv=t^{-1}v$. Thus $\iota(gv)=g\iota(v)$,
+and $\pi$ is equivariant by definition. The index $[H:P]$ is prime
+to $p$, hence invertible in $F$. Since $\pi$ sends each summand of
+the unnormalised sum to $v$, we get $\pi\iota=1_V$ and
+$U=\iota(V)\oplus\ker\pi$. This explains the use of a Sylow subgroup
+when the characteristic may divide $|H|$.
+
+\head{Counting direct summands}
+Fix a decomposition $U=U_1\oplus\cdots\oplus U_m$ into nonzero
+indecomposable $H$-modules, obtained by repeatedly splitting any
+decomposable summand. This process terminates by finite dimension.
+We have $m\le\dim_F U=d[H:P]\le dL^3$.
+The part of Krull--Schmidt we need says that each indecomposable
+summand $B$ of $U$ is isomorphic to some $U_j$.
+
+To check this, let $i\colon B\to U$ and $e\colon U\to B$ be the
+inclusion and projection for the splitting with summand $B$.
+Writing $i_j,e_j$ for the corresponding maps for $U_j$, we have
+\[
+              1_B=ei=\sum_{j=1}^m (e i_j)(e_j i).
+\]
+At least one of these endomorphisms of $B$ is invertible. Indeed,
+for an endomorphism $T$ and sufficiently large $n$, its kernels
+and images have stabilised, giving
+$B=\ker T^n\oplus\im T^n$. To see that the intersection is zero,
+if $T^nx\in\ker T^n$ then $x\in\ker T^{2n}=\ker T^n$, and
+the dimensions add up by rank-nullity. Both spaces are submodules.
+Indecomposability therefore makes $T$ either invertible or nilpotent.
+In the latter case $1_B-T$ is invertible by a finite geometric sum.
+If two endomorphisms sum to a unit, multiply on the left by the
+inverse of their sum and apply this observation. One of the two must
+be a unit. Grouping terms proves the same assertion for a finite sum.
+
+For an invertible term $(e i_j)(e_j i)$, composing $e i_j$ on the
+left with the inverse of that term gives a left inverse to $e_j i$.
+Hence $B$ is isomorphic to a nonzero direct summand of $U_j$, which
+must be the whole of $U_j$. This proves the assertion without any
+assumption of semisimplicity or extension of the field.
+
+Decompose $V$ into indecomposables. Each is a summand of $U$ since
+$V$ itself is one. There are at most $d$ of them, so a list of $d$
+indices from $\{1,\ldots,m\}$, allowing repetitions and a blank
+symbol, suffices to specify the isomorphism type of $V$.
+For a given type, choosing a basis gives at most $|A|$ matrix
+representations. We may overcount by including bases that change
+the prescribed restriction. Multiplying by the number of restrictions
+gives
+\[
+ |\Hom(H,A)|\le |A|^{\floor z+1}(1+dL^3)^d
+       =2^{O(L+(L/\log p)\log L)}=2^{O(D)}.                 \tag{12}
+\]
+Indeed the logarithm of the list count is $O(\sqrt L\log L)=o(L)$,
+while (11) gives $\log|A|\le5L$ and $L/\log p\le5r$.
+
+\head{Counting isomorphism types}
+We adapt the chain argument of \cite[Lemma 2.2]{sn}. Inside a
+subgroup of $A$ of order at most $L^3$, start at the identity and
+adjoin one element at a time until the subgroup is generated.
+Consider a step $J<K=\langle J,y\rangle$ of index $v=[K:J]$.
+The product of all the indices is at most $L^3$, so there are at
+most $3\log L$ steps. We describe how to recover the abstract type
+of $K$ given only that of $J$. For each known type choose once and
+for all a labelled representative and a generating list of length
+at most $\log|J|$, using the same doubling argument.
+
+If $v>\sqrt L$, specify an embedding of that representative of $J$
+into $A$ and the matrix $y$. These determine a concrete generated
+subgroup, hence its type. By (12) and (11) this costs $O(D)$ bits.
+There can be at most six such steps, since the product of their
+indices is at most $L^3$.
+
+If $v\le\sqrt L$, choose representatives $t_1,\ldots,t_v$ for the
+left cosets of $J$ in $K$. For every generator $g$ in the fixed list
+for $J$ and for the additional generator $y$, record for each $i$
+the pair $(j,x)$ given by
+\[
+                       gt_i=t_jx,\qquad x\in J.
+\]
+Each element of $K$ is uniquely $t_iw$ for $w\in J$. In these
+coordinates the record gives the permutation $(i,w)\mapsto(j,xw)$
+for left multiplication by $g$. We can compute it from the known
+multiplication in $J$. These permutations generate a copy of $K$,
+since an element acting trivially by left multiplication fixes the
+identity and hence is the identity. Thus no matrices are needed
+at this step.
+
+There are at most $(1+\log |J|)v$ entries, each with $v|J|=|K|\le L^3$
+possible values. The small steps together use
+$O(\sqrt L(\log L)^3)=o(L)$ bits, including their indices and the
+indication of which kind of step occurs. Consequently at most
+$2^{O(D)}$ types arise. For each type, every actual subgroup of that
+type occurs as the image of a homomorphism into $A$. Applying (12)
+once more and multiplying the two counts gives
+$s_{L^3}(A)\le2^{O(D)}$.
+
+\head{Passing to the projective groups}
+The bound applies directly to subgroups of $\GL_d(q)$ and $\SL_d(q)$.
+The kernel of $\SL_d(q)\to\PSL_d(q)$ consists of the scalars
+$\lambda I$ with $\lambda^d=1$. The cyclic group $F^\times$ contains
+$\gcd(d,q-1)$ such scalars. The full preimage of a subgroup of order
+at most $L$ therefore has order at most $dL\le L^3$ for large $L$,
+by (11). Distinct subgroups have distinct preimages, giving the
+required count in $\PSL_d(q)$.
+
+For $\PGL_d(q)$ the full scalar kernel has order $q-1$, which can
+exceed $L^3$. Instead use the surjection
+\[
+ \PGL_d(q)\longrightarrow F^\times/(F^\times)^d,\qquad
+ [g]\longmapsto \det(g)\,(F^\times)^d .
+\]
+Scaling $g$ by $\lambda$ multiplies its determinant by $\lambda^d$,
+so the map is well defined. Diagonal matrices show surjectivity.
+If $\det(g)=\lambda^d$, then $\lambda^{-1}g$ has determinant one,
+so the kernel is precisely the image of $\SL_d(q)$, namely
+$\PSL_d(q)$. For $H\le\PGL_d(q)$ of order at most $L$, the subgroup
+$J=H\cap\PSL_d(q)$ has already been counted with this same cutoff.
+The image of $H$ is cyclic, so choose $y\in H$ mapping to a generator,
+taking $y=1$ for trivial image. Each $h\in H$ satisfies $hy^{-i}\in J$
+for some $i$, whence $H=\langle J,y\rangle$. There are at most
+$N=2^L$ choices for $y$. This extra factor still gives
+$s_L(G)\le2^{O(D)}$.
+
+\head{Conclusion}
+A positive lower limit means that eventually $p\ge L^\delta$ for
+some fixed $\delta>0$. Since $r\log p\le L$ by (11), we then have
+\[
+               D=L+r\log L\le (1+\delta^{-1})L.
+\]
+The count just proved is therefore at most $N^{O_\delta(1)}$ in
+all four families. Theorem~\ref{th} applies with one fixed exponent
+along the sequence and proves sufficiency.
+\end{proof}
+
+\section*{Scope and credits}
+The distinction between the two probability spaces is essential.
+Theorem~\ref{power} uses a correlated distribution. Theorems~\ref{th},
+\ref{abel} and \ref{linear} use independent inverse-orbit bits. For
+instance, the elementary abelian subgroups in Lemma~\ref{uniform}
+provide many chances for independent bits to agree. Pairing some of
+those bits can rule out such agreement, as in the example in
+Section~\ref{sec:power}. These results leave the general case of
+Alon's conjecture open.
+
+Bangzhu Li reports that he has neither checked nor understood any
+part of this work. AI systems generated the
+mathematical arguments, the manuscript and the project-specific Lean
+proofs. The project used OpenAI's ChatGPT (GPT-6.3 Astra Pro) and
+Codex for proof search, counterexample searches, formalisation and
+manuscript preparation. The computational checks are described below.
+
+\section*{Formal verification}
+The Lean~4 development proves the six statements listed below
+end to end. Each name is relative to the namespace \texttt{PaperII}.
+The table identifies the conclusions checked by the kernel. The
+informal and formal arguments can use different intermediate results,
+as illustrated below. The formal proofs use Gupta's
+\texttt{EffectiveBGT} development \cite{gupta} and reuse parts of the
+formalisation for symmetric groups \cite{sn}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration \\
+\midrule
+Theorem~\ref{power} & \texttt{Power.two\_primes} \\
+Theorem~\ref{th} & \texttt{IID.independent\_bits\_real} \\
+Theorem~\ref{abel} & \texttt{Families.abelian\_iff} \\
+Theorem~\ref{linear} & \texttt{Families.linear\_iff} \\
+Corollary~\ref{q} & \texttt{Families.question12\_6\_graph} \\
+Proposition~\ref{sim} & \texttt{Power.simultaneous\_literal} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Generation in the formal proof.}
+Section~\ref{sec:encode} uses the generation theorem of Breuer and
+Guralnick \cite{bg}. For the subgroup count in Theorem~\ref{power}
+and Proposition~\ref{sim}, the formal proof uses a different argument
+on simple sections. If $S$ is a finite simple group, $H\le S$ and
+$[S:H]<2^{2^d}$ for an integer $d\ge0$, at most $2d+2$ elements
+adjoined to $H$ suffice to generate $S$
+(\texttt{Entropy.relative}). The proof iterates a growth estimate.
+Some $x\in S$ gives $J=\langle H,x\rangle$ with
+\[
+     \log|H|\,\log[S:H]\le \log|S|\,\log[J:H].
+\]
+Here is how the estimate gives the stated number of generators. Write
+$h=\log|H|$, $r=\log[S:H]$, $t=h+r$ and $u=\log[J:H]$.
+After adjoining $x$ the new values are $h'=h+u$ and $r'=r-u$.
+Since $hr\le tu$ and $t=h+r$, we have
+\[
+          h'r-2hr'=(2h+r)u-hr\ge0 .
+\]
+Thus, whenever $h>0$, the ratio $r/h$ decreases by a factor of at
+least two at each step, until the subgroup is all of $S$.
+Initially $h\ge1$ for a nontrivial subgroup, $r<2^d$, and
+$t/h=1+r/h\le2^{d+1}$. After $2d+1$ steps the logarithm of the
+remaining index is at most
+\[
+                    t\,\frac{r}{2^{2d+1}h}<1.
+\]
+An integer index strictly below two equals one. If $H$ is trivial
+and $S$ is nontrivial, first adjoin one nonidentity element. This
+can only lower the index and accounts for the extra step.
+
+The convolution argument for an entropy maximiser was inspired by
+the abstract of Khrulev \cite{khrulev}. The development proves the
+entropy estimates it uses and requires no factorial bound from that work.
+
+\paragraph{Reproduction.}
+The development uses Lean~4.36.0 and Mathlib at commit
+\texttt{fc4f59e577fe}. The default Lean kernel replayed the joint
+export of 186 named declarations and their dependencies in an empty
+environment. The axiom audit found only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The file \texttt{roots.tsv} records the types of the exported
+declarations. From the extracted archive, run
+\texttt{bash verify.sh --kernel} to replay the joint export.
+The verification archive contains the source files, the pinned
+dependency revisions, the verification scripts and both kernel
+exports.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{bg} T. Breuer and R. M. Guralnick,
+\emph{Finite groups can be generated by a $\pi$-subgroup and a
+$\pi'$-subgroup}, \href{https://arxiv.org/abs/2103.17216}{arXiv:2103.17216}.
+\bibitem{cfpy} D. Conlon, J. Fox, H. T. Pham and L. Yepremyan,
+\emph{On the clique number of random Cayley graphs and related topics},
+\href{https://arxiv.org/abs/2412.21194}{arXiv:2412.21194}.
+\bibitem{green} B. Green,
+\emph{Counting sets with small sumset, and the clique number of random Cayley graphs},
+\href{https://arxiv.org/abs/math/0304183}{arXiv:math/0304183}.
+\bibitem{gupta} A. Gupta, \emph{The quantitative structure of approximate groups},
+\href{https://arxiv.org/abs/2612.19666v2}{arXiv:2612.19666v2}.
+\bibitem{khrulev} O. Khrulev,
+\emph{The sharp factorial bound in Schlichting's theorem},
+\href{https://doi.org/10.5281/zenodo.25397425}{Zenodo 25397425} (2026).
+See the \href{https://aixiv.online/abs/2612.07220}{indexed abstract}.
+\bibitem{qli} Q. Li,
+\emph{Sharp Ramsey bounds and edge discrepancy of random Cayley graphs on abelian groups},
+\href{https://arxiv.org/abs/2612.34536v1}{arXiv:2612.34536v1} (2026).
+\bibitem{sn} B. Li,
+\emph{Ramsey Cayley graphs on the symmetric groups},
+\href{https://hexagonmath.org/2612.03640v3}{Hexagon 2612.03640v3}.
+\bibitem{mra} R. Mrazovi\'c, \emph{One-point concentration of the clique
+and chromatic numbers of the random Cayley graph on $\mathbb F_2^n$},
+\href{https://arxiv.org/abs/1510.05991}{arXiv:1510.05991}.
+\bibitem{schild} C. Schildkraut,
+\emph{Abelian structure in approximate groups and Alon's conjecture on Ramsey Cayley graphs},
+\href{https://arxiv.org/abs/2512.15125}{arXiv:2512.15125}.
+\end{thebibliography}
+\end{document}
