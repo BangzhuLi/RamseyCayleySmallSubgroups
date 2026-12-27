@@ -118,11 +118,15 @@ theorem two_primes : TwoPrimes.{v} := by
 
 section
 variable {G : Type v} [Group G] [Fintype G]
+/-- Inversion preserves the punctured subgroup used for a prescription. -/
+theorem prescriptionInverseNe (H : Subgroup G) (x : Punctured H) :
+    x.val⁻¹ ≠ 1 := inv_ne_one.mpr x.property
+
 /-- A bound for the original colouring and, simultaneously, for every allowed subgroup and every symmetric prescription on its nonidentity elements. -/
 def LiteralSuccess (c : G → Bool) (n : ℕ) :=
   Symm c ∧ maximum c < 2*n ∧
   ∀ H : Subgroup G, (∃ a b : ℕ, Nat.card H = 2^a*3^b) →
-    ∀ p : Punctured H → Bool, (∀ x : Punctured H, p ⟨x.val⁻¹,inv_ne_one.mpr x.property⟩ = p x) →
+    ∀ p : Punctured H → Bool, (∀ x : Punctured H, p ⟨x.val⁻¹,prescriptionInverseNe H x⟩ = p x) →
     Symm (patch H c (onSubgroup H p)) ∧
     maximum (patch H c (onSubgroup H p)) < max (3*n) (maximum (fill p)+n)
 end
@@ -143,14 +147,22 @@ end PaperII.Power
 namespace PaperII.IID
 open scoped Classical
 
+/-- Inversion takes a nonidentity group element to a nonidentity element. -/
+theorem orbitInverseNe {G : Type} [Group G] (g : {x : G // x ≠ 1}) :
+    g.val⁻¹ ≠ 1 := inv_ne_one.mpr g.property
+
+/-- Distinct vertices have a nonidentity difference. -/
+theorem orbitDiffNe {G : Type} [Group G] (x y : G) (h : x ≠ y) :
+    x⁻¹ * y ≠ 1 := fun e => h (inv_mul_eq_one.mp e)
+
 /-- Inversion-invariant assignments of one bit to each nonidentity element. -/
 abbrev Colouring (G : Type) [Group G] :=
   {f : {g : G // g ≠ 1} → Bool //
-    ∀ g, f g = f ⟨g.val⁻¹, inv_ne_one.mpr g.property⟩}
+    ∀ g, f g = f ⟨g.val⁻¹, orbitInverseNe g⟩}
 /-- A set whose distinct ordered pairs all have the same difference colour. -/
 def Bad {G : Type} [Group G] (c : Colouring G) (A : Finset G) : Prop :=
   ∃ b : Bool, ∀ x ∈ A, ∀ y ∈ A, ∀ h : x ≠ y,
-    c.val ⟨x⁻¹ * y, fun e => h (inv_mul_eq_one.mp e)⟩ = b
+    c.val ⟨x⁻¹ * y, orbitDiffNe x y h⟩ = b
 section
 variable {G : Type} [Group G] [Finite G]
 /-- All monochromatic finite sets. -/
@@ -240,7 +252,9 @@ lemma Dpos (n : ℕ) : 0 < D n := by
   intro i _
   split <;> omega
 
-instance d_ne (n : ℕ) : NeZero (D n) := ⟨(Dpos n).ne'⟩
+/-- The tower modulus gives a nonzero natural number. -/
+theorem d_ne (n : ℕ) : NeZero (D n) := ⟨(Dpos n).ne'⟩
+attribute [instance] d_ne
 
 /-- The direct product of n cyclic groups of order D n. -/
 abbrev Tower (n : ℕ) := Fin n → Multiplicative (ZMod (D n))

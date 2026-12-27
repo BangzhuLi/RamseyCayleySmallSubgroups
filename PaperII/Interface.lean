@@ -14,13 +14,21 @@ The natural exponent suffices by rounding any fixed real b up. -/
 namespace PaperII.IID
 set_option autoImplicit false
 
+/-- Inversion takes a nonidentity group element to a nonidentity element. -/
+theorem orbitInverseNe {G : Type} [Group G] (g : {x : G // x ≠ 1}) :
+    g.val⁻¹ ≠ 1 := inv_ne_one.mpr g.property
+
+/-- Distinct vertices have a nonidentity difference. -/
+theorem orbitDiffNe {G : Type} [Group G] (x y : G) (h : x ≠ y) :
+    x⁻¹ * y ≠ 1 := fun e => h (inv_mul_eq_one.mp e)
+
 abbrev Colouring (G : Type) [Group G] :=
   {f : {g : G // g ≠ 1} → Bool //
-    ∀ g, f g = f ⟨g.val⁻¹, inv_ne_one.mpr g.property⟩}
+    ∀ g, f g = f ⟨g.val⁻¹, orbitInverseNe g⟩}
 
 def Bad {G : Type} [Group G] (c : Colouring G) (A : Finset G) : Prop :=
   ∃ b : Bool, ∀ x ∈ A, ∀ y ∈ A, ∀ h : x ≠ y,
-    c.val ⟨x⁻¹ * y, fun e => h (inv_mul_eq_one.mp e)⟩ = b
+    c.val ⟨x⁻¹ * y, orbitDiffNe x y h⟩ = b
 
 def Event {G : Type} [Group G] (m : ℕ) (c : Colouring G) : Prop :=
   ∃ A : Finset G, m ≤ A.card ∧ Bad c A

@@ -4,10 +4,13 @@
 
 The [statement file](Challenge.lean) contains the relevant definitions and
 all six targets. It depends only on Mathlib. [Solution.lean](Solution.lean)
-imports the proofs through Complete. The registry checks six original results and four supporting lemmas.
+imports the proofs through Complete. The registry checks six original results and eight supporting lemmas.
 The supporting lemmas are positivity of the tower modulus (`Dpos`), symmetry
 of adjacency (`cayleyAdj_symm`), absence of loops (`cayleyAdj_irrefl`),
-and the nonidentity of differences (`difference_nonidentity`).
+the nonidentity of differences (`difference_nonidentity`), the tower
+instance (`d_ne`), the two independent-colouring domain conditions
+(`orbitInverseNe`, `orbitDiffNe`) and inversion within the punctured
+subgroup (`prescriptionInverseNe`).
 They are proved in both modules. Naming them as theorem targets allows the
 kernel to check their proofs without requiring identical proof terms.
 The graph, adjacency and modulus definitions are still compared in full.

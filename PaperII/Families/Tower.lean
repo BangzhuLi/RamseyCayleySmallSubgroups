@@ -28,7 +28,9 @@ lemma endpoint (n : ℕ) : 2^(2^n) ≤ D n := by
   have h : 2^(2^n) ∈ Finset.range (2^(2^n)+1) := Finset.mem_range.mpr (Nat.lt_succ_self _)
   simpa [D] using Finset.dvd_lcm h (f := fun a : ℕ => if a = 0 then 1 else a)
 
-instance d_ne (n : ℕ) : NeZero (D n) := ⟨(Dpos n).ne'⟩
+/-- The tower modulus gives a nonzero natural number. -/
+theorem d_ne (n : ℕ) : NeZero (D n) := ⟨(Dpos n).ne'⟩
+attribute [instance] d_ne
 
 abbrev Tower (n : ℕ) := Fin n → Multiplicative (ZMod (D n))
 

@@ -11,10 +11,14 @@ namespace PaperII.Power
 universe v
 variable {G : Type v} [Group G] [Fintype G]
 
+/-- Inversion preserves the punctured subgroup used for a prescription. -/
+theorem prescriptionInverseNe (H : Subgroup G) (x : Punctured H) :
+    x.val⁻¹ ≠ 1 := inv_ne_one.mpr x.property
+
 def LiteralSuccess (c : G → Bool) (n : ℕ) :=
   Symm c ∧ maximum c < 2*n ∧
   ∀ H : Subgroup G, (∃ a b : ℕ, Nat.card H = 2^a*3^b) →
-    ∀ p : Punctured H → Bool, (∀ x : Punctured H, p ⟨x.val⁻¹,inv_ne_one.mpr x.property⟩ = p x) →
+    ∀ p : Punctured H → Bool, (∀ x : Punctured H, p ⟨x.val⁻¹,prescriptionInverseNe H x⟩ = p x) →
     Symm (patch H c (onSubgroup H p)) ∧
     maximum (patch H c (onSubgroup H p)) < max (3*n) (maximum (fill p)+n)
 

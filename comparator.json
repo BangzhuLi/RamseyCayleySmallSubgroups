@@ -11,7 +11,11 @@
     "PaperII.Families.Dpos",
     "PaperII.Families.cayleyAdj_symm",
     "PaperII.Families.cayleyAdj_irrefl",
-    "PaperII.Families.difference_nonidentity"
+    "PaperII.Families.difference_nonidentity",
+    "PaperII.Families.d_ne",
+    "PaperII.IID.orbitInverseNe",
+    "PaperII.IID.orbitDiffNe",
+    "PaperII.Power.prescriptionInverseNe"
   ],
   "permitted_axioms": [
     "propext",
