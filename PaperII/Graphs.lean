@@ -12,9 +12,13 @@ set_option autoImplicit false
 noncomputable section
 variable {G : Type} [Group G]
 
+/-- The difference of distinct vertices is a valid input for a colour. -/
+theorem difference_nonidentity {x y : G} (h : x ≠ y) : x⁻¹ * y ≠ 1 :=
+  fun e => h (inv_mul_eq_one.mp e)
+
 /-- Distinct vertices of the Cayley graph have an edge exactly for a true difference bit. -/
 abbrev cayleyAdj (c : Colouring G) (x y : G) : Prop :=
-  ∃ h : x ≠ y, c.val ⟨x⁻¹*y,fun e => h (inv_mul_eq_one.mp e)⟩ = true
+  ∃ h : x ≠ y, c.val ⟨x⁻¹*y,difference_nonidentity h⟩ = true
 
 /-- Taking inverses preserves the bit, hence adjacency is symmetric. -/
 theorem cayleyAdj_symm (c : Colouring G) : Std.Symm (cayleyAdj c) := by

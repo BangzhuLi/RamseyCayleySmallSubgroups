@@ -10,7 +10,8 @@
     "PaperII.Power.simultaneous_literal",
     "PaperII.Families.Dpos",
     "PaperII.Families.cayleyAdj_symm",
-    "PaperII.Families.cayleyAdj_irrefl"
+    "PaperII.Families.cayleyAdj_irrefl",
+    "PaperII.Families.difference_nonidentity"
   ],
   "permitted_axioms": [
     "propext",
