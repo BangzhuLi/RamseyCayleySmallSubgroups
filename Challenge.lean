@@ -254,7 +254,7 @@ def cayley (c : Colouring G) : SimpleGraph G where
     rintro x y ⟨h,hc⟩
     refine ⟨Ne.symm h,?_⟩
     rw [c.property] at hc
-    simpa only [mul_inv_rev,inv_inv] using hc
+    simpa only [_root_.mul_inv_rev,inv_inv] using hc
   loopless := ⟨fun _ h => h.choose rfl⟩
 end
 
