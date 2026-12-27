@@ -4,8 +4,12 @@
 
 The [statement file](Challenge.lean) contains the relevant definitions and
 all six targets. It depends only on Mathlib. [Solution.lean](Solution.lean)
-imports the proofs through Complete. The registry compares the six original
-theorems by name, with no additional proof inputs.
+imports the proofs through Complete. The registry checks six original results and three supporting lemmas.
+The supporting lemmas are positivity of the tower modulus (`Dpos`), symmetry
+of adjacency (`cayleyAdj_symm`), and absence of loops (`cayleyAdj_irrefl`).
+They are proved in both modules. Naming them as theorem targets allows the
+kernel to check their proofs without requiring identical proof terms.
+The graph, adjacency and modulus definitions are still compared in full.
 
 | Source | Declaration | Proof module |
 | --- | --- | --- |

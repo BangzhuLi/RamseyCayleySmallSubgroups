@@ -7,7 +7,10 @@
     "PaperII.Families.abelian_iff",
     "PaperII.Families.linear_iff",
     "PaperII.Families.question12_6_graph",
-    "PaperII.Power.simultaneous_literal"
+    "PaperII.Power.simultaneous_literal",
+    "PaperII.Families.Dpos",
+    "PaperII.Families.cayleyAdj_symm",
+    "PaperII.Families.cayleyAdj_irrefl"
   ],
   "permitted_axioms": [
     "propext",
