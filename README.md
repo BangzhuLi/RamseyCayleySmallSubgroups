@@ -4,7 +4,7 @@
 
 The [statement file](Challenge.lean) contains the relevant definitions and
 all six targets. It depends only on Mathlib. [Solution.lean](Solution.lean)
-imports the proofs through Complete. The registry checks six original results and eight supporting lemmas.
+imports the release proofs through Complete. The registry checks six original results and eight supporting lemmas.
 The supporting lemmas are positivity of the tower modulus (`Dpos`), symmetry
 of adjacency (`cayleyAdj_symm`), absence of loops (`cayleyAdj_irrefl`),
 the nonidentity of differences (`difference_nonidentity`), the tower
@@ -15,7 +15,15 @@ They are proved in both modules. Naming them as theorem targets allows the
 kernel to check their proofs without requiring identical proof terms.
 The graph, adjacency and modulus definitions are still compared in full.
 
-| Source | Declaration | Proof module |
+[AlonIIDefinitions.lean](AlonIIDefinitions.lean) repeats the definitions in
+the Mathlib environment of the statement file. It also contains complete
+proofs of the eight supporting facts. No solution module imports Challenge.
+The six compared results have namespace `AlonII`. Their proof terms in
+[Solution.lean](Solution.lean) apply the corresponding `PaperII` results
+listed below. For Proposition 1 the original matching receives the same
+orbit set, packing condition and maximality proof.
+
+| Source | Release declaration | Proof module |
 | --- | --- | --- |
 | Theorem 1 | `PaperII.Power.two_primes` | [Power/Unconditional](PaperII/Power/Unconditional.lean) |
 | Theorem 2 | `PaperII.IID.independent_bits_real` | [Real](PaperII/Real.lean) |

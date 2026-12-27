@@ -32,3 +32,6 @@ name = "Solution"
 [[lean_lib]]
 name = "Ramsey"
 globs = ["Ramsey.+"]
+
+[[lean_lib]]
+name = "AlonIIDefinitions"

@@ -33,7 +33,7 @@ The six claims below use only Mathlib and the definitions on this page.
 
 set_option autoImplicit false
 
-namespace PaperII.Power
+namespace AlonII.Power
 open scoped Classical
 open Finset
 universe v
@@ -142,9 +142,9 @@ theorem simultaneous_literal :
        u * (2 : ℝ)^(1-(n:ℝ)/8) + ∑ j ∈ Icc u n, (2:ℝ)^(1-((j*n:ℕ):ℝ)/8) := by
   sorry
 
-end PaperII.Power
+end AlonII.Power
 
-namespace PaperII.IID
+namespace AlonII.IID
 open scoped Classical
 
 /-- Inversion takes a nonidentity group element to a nonidentity element. -/
@@ -191,10 +191,10 @@ def RealStatement : Prop :=
 theorem independent_bits_real : RealStatement := by
   sorry
 
-end PaperII.IID
+end AlonII.IID
 
-namespace PaperII.Families
-open PaperII.IID
+namespace AlonII.Families
+open AlonII.IID
 /-- Real logarithm to base two. -/
 def L (n : ℕ) := Real.logb 2 n
 /-- Eventually the generator rank is bounded by a constant times L divided by log₂ L. -/
@@ -294,4 +294,4 @@ theorem question12_6_graph :
       ((cayley c).indepNum : ℝ) ≤ C * Real.logb 2 (Nat.card (Tower n)) := by
   sorry
 
-end PaperII.Families
+end AlonII.Families

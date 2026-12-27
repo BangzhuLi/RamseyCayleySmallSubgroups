@@ -65,8 +65,7 @@ related_formalizations:
     note: "The dependency provides BGT.theorem11Quasipoly. Its proof supplies the word-box premise of the conditional reduction."
 status:
   scope: >-
-    The six named conclusions. Supporting results in the archive are not
-    separately submitted. The existence bound has a subgroup-count correction.
+    The six named conclusions and eight supporting lemmas. The AlonII statements are proved from the original PaperII theorems. The existence bound has a subgroup-count correction.
     The general finite-group conjecture remains beyond this result.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -96,29 +95,29 @@ review:
     declarations and their dependencies. This does not establish fidelity
     to the paper or certify the repackaged modules. No human review claimed.
 alignment:
-  namespace: PaperII
+  namespace: AlonII
   statements:
     - source: "Theorem 1"
-      lean: PaperII.Power.two_primes
-      module: PaperII.Power.Unconditional
+      lean: AlonII.Power.two_primes
+      module: Solution
       status: proved
     - source: "Theorem 2"
-      lean: PaperII.IID.independent_bits_real
-      module: PaperII.Real
+      lean: AlonII.IID.independent_bits_real
+      module: Solution
       status: proved
     - source: "Theorem 3"
-      lean: PaperII.Families.abelian_iff
-      module: PaperII.Closed
+      lean: AlonII.Families.abelian_iff
+      module: Solution
       status: proved
     - source: "Theorem 4"
-      lean: PaperII.Families.linear_iff
-      module: PaperII.Closed
+      lean: AlonII.Families.linear_iff
+      module: Solution
       status: proved
     - source: "Corollary 1"
-      lean: PaperII.Families.question12_6_graph
-      module: PaperII.Graphs
+      lean: AlonII.Families.question12_6_graph
+      module: Solution
       status: proved
     - source: "Proposition 1"
-      lean: PaperII.Power.simultaneous_literal
-      module: PaperII.Power.Unconditional
+      lean: AlonII.Power.simultaneous_literal
+      module: Solution
       status: proved
