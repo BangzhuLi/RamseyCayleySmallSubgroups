@@ -1,40 +1,88 @@
 # Ramsey Cayley graphs and the structure of small subgroups
 
-**Bangzhu Li**
+[Paper](https://hexagonmath.org/2612.06962v1) · [Original release](https://github.com/BangzhuLi/RamseyCayleySmallSubgroups/releases/tag/v1.0.0) · [Source archive](https://github.com/BangzhuLi/RamseyCayleySmallSubgroups/blob/b80e2794cdc1e94cbd3b6662ee332dcbf12aa4a8/Alon-II-Lean-Source.zip)
 
-[Read the paper](Alon-II-Expanded.pdf) · [LaTeX source](Alon-II-Expanded.tex) · [Lean source](Alon-II-Lean-Source.zip) · [Full verification archive](https://github.com/BangzhuLi/RamseyCayleySmallSubgroups/releases/download/v1.0.0/Alon-II-Lean.zip)
+The [statement file](Challenge.lean) contains the relevant definitions and
+all six targets. It depends only on Mathlib. [Solution.lean](Solution.lean)
+imports the proofs through Complete. The registry compares the six original
+theorems by name, with no additional proof inputs.
 
-The paper relates Ramsey bounds for Cayley graphs to counts of small subgroups. It distinguishes the existence of a suitable colouring from the behaviour of independent random bits on inverse orbits. It gives criteria for the independent model on abelian groups and four families of linear groups.
+| Source | Declaration | Proof module |
+| --- | --- | --- |
+| Theorem 1 | `PaperII.Power.two_primes` | [Power/Unconditional](PaperII/Power/Unconditional.lean) |
+| Theorem 2 | `PaperII.IID.independent_bits_real` | [Real](PaperII/Real.lean) |
+| Theorem 3 | `PaperII.Families.abelian_iff` | [Closed](PaperII/Closed.lean) |
+| Theorem 4 | `PaperII.Families.linear_iff` | [Closed](PaperII/Closed.lean) |
+| Corollary 1 | `PaperII.Families.question12_6_graph` | [Graphs](PaperII/Graphs.lean) |
+| Proposition 1 | `PaperII.Power.simultaneous_literal` | [Power/Unconditional](PaperII/Power/Unconditional.lean) |
 
-## Checking the proofs
+## What the six claims say
 
-Download **Alon-II-Lean.zip** from [release v1.0.0](https://github.com/BangzhuLi/RamseyCayleySmallSubgroups/releases/tag/v1.0.0). Extract it into a fresh directory. With the official Lean 4.36.0 distribution, Bash, GNU coreutils, gzip and Python 3.12 on Linux, run the following command from the directory containing `verify.sh`.
+Write L = log₂ |G|. For a prime p let sₚ count the p-subgroups of G
+whose order is at most L.
 
-```sh
-bash verify.sh --kernel
-```
+1. **Existence.** One absolute constant bounds the largest clique and
+   independent set by that constant times L + log₂(s₂s₃), for a suitable
+   inversion-invariant colouring of each nontrivial finite group.
+2. **Independent sampling.** Suppose there are at most |G|ᵇ subgroups of
+   order at most L. Choose one fair bit per nonidentity inversion orbit.
+   For sufficiently large fixed integer C depending on b and sufficiently
+   large order depending on b and C, a monochromatic set of size at least
+   m = C⌊L⌋ occurs with probability at most 4(m+3)2^(−⌊m/8⌋).
+3. **Abelian families.** As the orders tend to infinity, a bound by a
+   fixed multiple of L holds with high probability exactly when the
+   generator rank is O(L/log₂ L). Qilong Li independently obtains the
+   sufficient direction.
+4. **Linear families.** For GL, SL, PGL and PSL in dimension at least
+   two, with orders tending to infinity, the corresponding condition is
+   a positive lower limit of log₂ p / log₂ L, where p is the characteristic.
+5. **Corollary 1.** The direct product of n cyclic groups of order
+   lcm(1,…,2^(2^n)) admits a Cayley graph with both graph numbers bounded
+   by one constant times its logarithmic order, for every n ≥ 1.
+6. **Proposition 1.** In the matched model, paired inverse orbits receive
+   opposite bits. For every allowed maximal matching the stated failure
+   estimate controls the original colouring and every allowed recolouring
+   on every subgroup of order 2ᵃ3ᵇ simultaneously. See
+   `LiteralSuccess` and `simultaneous_literal` for the exact thresholds and
+   the sum in the bound.
 
-The joint export includes 186 named declarations and their dependencies. The recorded Lean kernel replay succeeded with only `propext`, `Classical.choice` and `Quot.sound`. The check concerns the precise Lean statements. The formal argument for subgroup generation takes a different route from the written proof, as explained in the paper.
+The independent sampling in Theorems 2–4 and the matched construction use
+different sample spaces. Only nonidentity differences determine edges.
+Theorem 1 retains the subgroup-count term. This submission does not claim
+Alon's conjecture for arbitrary finite groups.
 
-The small zip in this repository contains the source tree, pinned dependencies, licence notices and instructions for rebuilding. The full release adds both kernel exports. See the README in the archive for the source build and the separate check of relative generation.
+## Reproducing the comparison
 
-| Paper | Lean declaration |
-| --- | --- |
-| Theorem 1 | `PaperII.Power.two_primes` |
-| Theorem 2 | `PaperII.IID.independent_bits_real` |
-| Theorem 3 | `PaperII.Families.abelian_iff` |
-| Theorem 4 | `PaperII.Families.linear_iff` |
-| Corollary 1 | `PaperII.Families.question12_6_graph` |
-| Proposition 1 | `PaperII.Power.simultaneous_literal` |
+Use Lean 4.36.0 and the committed manifest. Run `lake exe cache get`,
+then `lake build Challenge Solution`. Load these modules separately.
+Six intentional holes belong to Challenge. No such hole is used in the
+proofs. The workflow runs the full Palomar preflight. The earlier export
+and its 186 named declarations belong to the original release.
 
-## Integrity
+The proof uses [EffectiveBGT](https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/effective-approximate-groups/lean)
+from the pinned revision and includes counting lemmas from the
+[earlier symmetric group project](https://github.com/BangzhuLi/RamseySn).
+For Theorem 1 and Proposition 1 the formal argument uses growth of simple
+sections in place of the paper's appeal to Breuer and Guralnick. The
+entropy argument was inspired by O. Khrulev's abstract.
 
-The following SHA-256 digest is for the full verification archive.
+## Authorship and review
 
-```text
-fbc59782918590f89643ac1cd69baad12b910191fb397761cdcd9dc72599b362  Alon-II-Lean.zip
-```
+Bangzhu Li reports that he has neither checked nor understood any part
+of the original work. GPT-6.3 Astra Pro and Codex generated the mathematical
+arguments, manuscript and project-specific Lean code. Codex prepared this
+port. The original kernel results do not certify this new build or the
+translation of the paper into Lean. See [the disclosure](formalization.yaml).
 
-## Provenance
+## Attribution and licence
 
-AI systems generated the mathematical arguments, the manuscript and the project-specific Lean proofs. Bangzhu Li reports that he has neither checked nor understood any part of the work. The paper records the use of ChatGPT and Codex, and the verification archives identify the upstream Lean sources.
+© 2026 Bangzhu Li. The author's Lean code and documentation on this branch
+are distributed under [CC BY-NC 4.0](LICENSE). Papers and third-party
+dependencies retain their own licences.
+
+The 202 files under [EffectiveBGT/](EffectiveBGT/) are unmodified
+Lean sources from A. Gupta’s *The quantitative structure of approximate
+groups* at the revision linked above. They are distributed under
+[Apache 2.0](LICENSE-EffectiveBGT). They are built inside this Lake
+project so the verifier can put their build outputs in the project build
+directory. No part of this dependency is imported by Challenge.

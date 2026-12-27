@@ -1,0 +1,124 @@
+version: "v0.4"
+project:
+  name: "Ramsey Cayley graphs and the structure of small subgroups"
+  authors: ["Bangzhu Li"]
+  responsible_maintainers: ["Bangzhu Li"]
+  license: "CC-BY-NC-4.0"
+  description: >-
+    For a finite group G write L = log₂ |G| and let s_p count p-subgroups
+    of order at most L. There is a Cayley graph whose clique and independence
+    numbers are O(L + log₂(s_2 s_3)). A second theorem gives a uniform
+    probability bound for independent inverse-orbit colouring when the
+    number of all subgroups of order at most L is polynomial in |G|.
+    The other results are exact criteria for the independent model on
+    abelian and four linear families, the graph bound in Question 12.6
+    and a simultaneous recolouring estimate for the matched model.
+classification:
+  arxiv: ["math.CO", "math.GR"]
+  msc2020: ["05C55", "05C80", "05C25", "20D60"]
+sources:
+  - title: "Ramsey Cayley graphs and the structure of small subgroups"
+    type: paper
+    authors: ["Bangzhu Li"]
+    id: "https://hexagonmath.org/2612.06962v1"
+    location: "Theorems 1–4, Corollary 1 and Proposition 1"
+    relationship: formalizes
+    note: "The subgroup-generation step follows a different argument in Lean."
+  - title: "Ramsey Cayley graphs on the symmetric groups"
+    type: paper
+    id: "https://hexagonmath.org/2612.03640v3"
+    relationship: background
+    note: "Some counting machinery is shared with the earlier development."
+  - title: "Sharp Ramsey bounds and edge discrepancy of random Cayley graphs on abelian groups"
+    type: paper
+    authors: ["Qilong Li"]
+    id: "https://arxiv.org/abs/2612.34536v1"
+    relationship: background
+    note: "The sufficient direction in the abelian criterion also follows from this work."
+  - title: "Abelian structure in approximate groups and Alon's conjecture on Ramsey Cayley graphs"
+    type: paper
+    authors: ["Carl Schildkraut"]
+    id: "https://arxiv.org/abs/2512.15125"
+    location: "Question 12.6"
+    relationship: background
+  - title: "The sharp factorial bound in Schlichting's theorem"
+    type: paper
+    authors: ["O. Khrulev"]
+    id: "https://doi.org/10.5281/zenodo.25397425"
+    relationship: background
+    note: "The abstract motivated the entropy argument."
+  - title: "The quantitative structure of approximate groups"
+    type: paper
+    authors: ["A. Gupta"]
+    id: "https://arxiv.org/abs/2612.19666v2"
+    relationship: other
+    note: "The proof uses the Lean proof of the structure theorem via the 202 bundled Apache-2.0 modules from the pinned revision."
+related_formalizations:
+  - id: "https://github.com/BangzhuLi/RamseyCayleySmallSubgroups/blob/b80e2794cdc1e94cbd3b6662ee332dcbf12aa4a8/Alon-II-Lean-Source.zip"
+    relationship: adapts
+    note: "This submission ports the proof modules from the source distribution."
+  - id: "https://github.com/BangzhuLi/RamseySn/tree/d9a822b158765e80ed6d68c14fdb698ea3370957"
+    relationship: builds-on
+    note: "The earlier Ramsey development contributed counting lemmas."
+  - id: "https://github.com/agupta/math/tree/2e68fdef246ac4b50fc6c8b9e72a158409d532f5/effective-approximate-groups/lean"
+    relationship: builds-on
+    note: "The dependency provides BGT.theorem11Quasipoly. Its proof supplies the word-box premise of the conditional reduction."
+status:
+  scope: >-
+    The six named conclusions. Supporting results in the archive are not
+    separately submitted. The existence bound has a subgroup-count correction.
+    The general finite-group conjecture remains beyond this result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra Pro"]
+      framework: OpenAI ChatGPT and Codex
+      tool_setup: "Proof search, counterexample searches, formalization and manuscript preparation."
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: "Conversion to Lean modules, preparation of the statement file and registry metadata."
+  notes: "AI generated the mathematical arguments, manuscript and project-specific Lean proofs."
+fidelity:
+  divergences: >-
+    For Theorem 1 and Proposition 1 the paper uses a generation theorem of
+    Breuer and Guralnick. The formal proof uses an entropy estimate on simple
+    sections. The independent and matched probability spaces are distinct.
+    The matching model colours the identity as a convenience and counts only
+    nonidentity differences. The tower corollary uses simple graph numbers.
+review:
+  status: unchecked
+  notes: >-
+    Bangzhu Li reports having neither checked nor understood any part of the
+    original work. The original release records kernel replay of 186 named
+    declarations and their dependencies. This does not establish fidelity
+    to the paper or certify the repackaged modules. No human review claimed.
+alignment:
+  namespace: PaperII
+  statements:
+    - source: "Theorem 1"
+      lean: PaperII.Power.two_primes
+      module: PaperII.Power.Unconditional
+      status: proved
+    - source: "Theorem 2"
+      lean: PaperII.IID.independent_bits_real
+      module: PaperII.Real
+      status: proved
+    - source: "Theorem 3"
+      lean: PaperII.Families.abelian_iff
+      module: PaperII.Closed
+      status: proved
+    - source: "Theorem 4"
+      lean: PaperII.Families.linear_iff
+      module: PaperII.Closed
+      status: proved
+    - source: "Corollary 1"
+      lean: PaperII.Families.question12_6_graph
+      module: PaperII.Graphs
+      status: proved
+    - source: "Proposition 1"
+      lean: PaperII.Power.simultaneous_literal
+      module: PaperII.Power.Unconditional
+      status: proved

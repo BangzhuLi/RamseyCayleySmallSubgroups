@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PaperII.Power.two_primes",
+    "PaperII.IID.independent_bits_real",
+    "PaperII.Families.abelian_iff",
+    "PaperII.Families.linear_iff",
+    "PaperII.Families.question12_6_graph",
+    "PaperII.Power.simultaneous_literal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

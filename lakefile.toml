@@ -1,0 +1,34 @@
+name = "AlonTwo"
+version = "1.0.0"
+defaultTargets = ["Challenge","Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "EffectiveBGT"
+globs = ["EffectiveBGT.+"]
+
+[[lean_lib]]
+name = "IndependentBridge"
+
+[[lean_lib]]
+name = "PaperII"
+
+[[lean_lib]]
+name = "Joint"
+
+[[lean_lib]]
+name = "Complete"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Ramsey"
+globs = ["Ramsey.+"]
