@@ -246,16 +246,27 @@ instance d_ne (n : ℕ) : NeZero (D n) := ⟨(Dpos n).ne'⟩
 abbrev Tower (n : ℕ) := Fin n → Multiplicative (ZMod (D n))
 section
 variable {G : Type} [Group G]
-/-- The simple Cayley graph with an edge for every true colour on a nonidentity difference. -/
+/-- Distinct vertices of the Cayley graph have an edge exactly for a true difference bit. -/
+abbrev cayleyAdj (c : Colouring G) (x y : G) : Prop :=
+  ∃ h : x ≠ y, c.val ⟨x⁻¹*y,fun e => h (inv_mul_eq_one.mp e)⟩ = true
+
+/-- Taking inverses preserves the bit, hence adjacency is symmetric. -/
+theorem cayleyAdj_symm (c : Colouring G) : Std.Symm (cayleyAdj c) := by
+  constructor
+  rintro x y ⟨h,hc⟩
+  refine ⟨Ne.symm h,?_⟩
+  rw [c.property] at hc
+  simpa only [_root_.mul_inv_rev,inv_inv] using hc
+
+/-- A loop would give a witness that its endpoint differs from itself. -/
+theorem cayleyAdj_irrefl (c : Colouring G) : Std.Irrefl (cayleyAdj c) :=
+  ⟨fun _ h => (Exists.choose h) rfl⟩
+
+/-- Simple graph with adjacency given by the chosen nonidentity differences. -/
 def cayley (c : Colouring G) : SimpleGraph G where
-  Adj x y := ∃ h : x ≠ y, c.val ⟨x⁻¹*y,fun e => h (inv_mul_eq_one.mp e)⟩ = true
-  symm := by
-    constructor
-    rintro x y ⟨h,hc⟩
-    refine ⟨Ne.symm h,?_⟩
-    rw [c.property] at hc
-    simpa only [_root_.mul_inv_rev,inv_inv] using hc
-  loopless := ⟨fun _ h => h.choose rfl⟩
+  Adj := cayleyAdj c
+  symm := cayleyAdj_symm c
+  loopless := cayleyAdj_irrefl c
 end
 
 /-- Corollary 1. The tower in Question 12.6 has a Cayley graph with both graph numbers bounded by one constant times log₂ of the order. -/
